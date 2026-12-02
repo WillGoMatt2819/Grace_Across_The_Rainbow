@@ -218,6 +218,11 @@ blockquote.scripture cite{font-style:normal;font-size:.85rem;color:var(--muted);
 .ennea .center10{cursor:pointer} .ennea .ring10{animation:ring 3s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
 @keyframes ring{0%,100%{opacity:.25;transform:scale(1)}50%{opacity:.7;transform:scale(1.08)}}
 @media (prefers-reduced-motion:reduce){.ennea .ring10{animation:none}}
+
+.leafhow{max-width:420px;margin:4px auto 0}
+.leafhow summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:4px;color:var(--leaf);font-weight:600;font-size:.88rem;padding:4px 8px;border-radius:8px}
+.leafhow summary::-webkit-details-marker{display:none}
+.leafhow summary svg{transition:transform .2s} .leafhow[open] summary svg{transform:rotate(90deg)}
 @media print{.topbar,.bottomnav,.sidebar,.btn{display:none}}
 </style>
 </head>
@@ -556,6 +561,18 @@ function treeLeaves(){
   let n = 6 + Math.round(answered/ITEMS.length*4) + (last?3:0) + (DB.typeGuess?1:0) + (DB.selfWords.trim()?1:0) + Math.min(started,2) + done*2;
   return Math.min(n, LEAF_SLOTS.length);
 }
+
+function leafRows(){
+  const answered=Object.keys(DB.answers).length, done=DB.reflections.filter(r=>r.status==="done").length;
+  return [
+    ["Answer the Discover statements","+4", answered>=ITEMS.length || DB.results.length>0],
+    ["Get your Discover result","+3", DB.results.length>0],
+    ["Choose your type on Home","+1", !!DB.typeGuess],
+    ["Describe yourself in your own words","+1", !!DB.selfWords.trim()],
+    ["Start a reflection (up to 2)","+1 each", DB.reflections.length>=2],
+    ["Finish a reflection","+2 each", done>0]
+  ];
+}
 function treeSVG(){
   const n = treeLeaves();
   const rainbow = ["--t1","--t2","--t3","--t4","--t5","--t6","--t7","--t8","--t9"].map((v,i)=>{
@@ -601,6 +618,14 @@ function home(){
   <section class="hero">
     <div class="tree-wrap" id="tree" title="Tap to watch it grow"></div>
     <div class="tree-cap"><span>Growing into your purpose</span><span class="bar"><i style="width:${treeLeaves()/LEAF_SLOTS.length*100}%"></i></span><span>${treeLeaves()} of ${LEAF_SLOTS.length} leaves</span></div>
+    <p class="small muted" style="margin:6px 0 0">Your tree gains leaves as you discover, reflect, and grow.</p>
+    <details class="leafhow">
+      <summary>How leaves grow ${ic("chev",14)}</summary>
+      <div class="card flat" style="text-align:left;margin:10px 0 0;padding:6px 18px">
+        ${leafRows().map(([t,n,done],i)=>`<div class="list-row" style="padding:10px 0;${i?"border-top:1px solid var(--line-2)":""}"><span class="tnum" style="width:26px;height:26px;font-size:.8rem;background:${done?"var(--leaf)":"var(--line)"};color:${done?"#fff":"var(--ink-2)"}">${done?ic("check",13,2.6):""}</span><div class="grow small">${t}</div><span class="chip">${n}</span></div>`).join("")}
+        <p class="xs muted" style="margin:10px 0 8px">Every tree starts with 6 leaves. Tap the tree anytime to watch it grow.</p>
+      </div>
+    </details>
     <h1 style="margin-top:18px">You're welcome here as you are.</h1>
     <p class="lead">Take what helps and grow at your own pace.</p>
     <p class="muted" style="max-width:36ch;margin:10px auto 0">Every person bears a glimpse of the image of God. Not defined by wounding, but propelled by purpose.</p>
