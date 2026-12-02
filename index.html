@@ -190,6 +190,18 @@ table.tbl{width:100%;border-collapse:collapse;font-size:.92rem} .tbl th{backgrou
 .breath-in{position:absolute;inset:10px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#B9DCA6,#5E9A5A);transform:scale(.35);opacity:.85}
 .breath span{position:relative;font-family:var(--serif);font-size:1.2rem;color:var(--leaf-ink);font-weight:600}
 details summary::-webkit-details-marker{color:var(--muted)}
+
+/* ---------- Image Bearer ---------- */
+.essay p{font-family:var(--serif);font-size:1.12rem;line-height:1.8;color:var(--ink)}
+.essay .byline{display:flex;align-items:center;gap:10px;color:var(--ink-2);font-weight:600;margin:4px 0 24px}
+blockquote.scripture{margin:20px 0;padding:18px 22px;background:var(--mist-2);border-left:4px solid var(--leaf);border-radius:0 var(--r-sm) var(--r-sm) 0}
+blockquote.scripture p{font-family:var(--serif);font-style:italic;font-size:1.08rem;margin:0 0 8px;color:var(--ink)}
+blockquote.scripture cite{font-style:normal;font-size:.85rem;color:var(--muted);font-weight:600}
+.essay .closing{font-size:1.3rem;text-align:center;color:var(--leaf-ink);font-weight:600;margin:34px 0 10px;padding-top:24px;border-top:1px solid var(--line);background:var(--rainbow) top center/120px 3px no-repeat}
+.card.glimpse{box-shadow:none;background:var(--surface)} .glimpse .g{font-family:var(--serif);font-size:1.25rem;color:var(--leaf-ink);font-weight:600;margin:0}
+.card.feature{background:linear-gradient(135deg,#F3F7F0,#FFFFFF);border-color:#DCE8D6}
+.ennea .node{transition:transform .15s;transform-box:fill-box;transform-origin:center;cursor:pointer} .ennea a:hover .node{transform:scale(1.12)}
+.grid3.tri{grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
 @media print{.topbar,.bottomnav,.sidebar,.btn{display:none}}
 </style>
 </head>
@@ -280,7 +292,11 @@ const PROMPTS = [
  {id:"bound", title:"Boundaries", q:"What's one thing you need to say clearly so you can keep caring for the people who depend on you?"},
  {id:"trust", title:"Trust", q:"When did you last let somebody else take the lead? What made that feel safe or difficult?"},
  {id:"grace", title:"Grace", q:"Think of something you wish you had handled differently. What would it sound like to tell yourself the truth about it with the same kindness you'd offer someone you love?"},
- {id:"growth", title:"Growth", q:"Where have you been doing the same thing because you know you can handle it? What's one different response you're curious enough to try?"}
+ {id:"growth", title:"Growth", q:"Where have you been doing the same thing because you know you can handle it? What's one different response you're curious enough to try?"},
+ {id:"ib_purpose", title:"Purpose before wounding", q:"Before you think about what wounded you, think about what you were made for. Where did you see your purpose show up this week, even in a small way?"},
+ {id:"ib_falling", title:"The falling arrow", q:"Think of a recent moment when you felt yourself falling into your worst patterns. What part of your purpose was being pushed against? What wound was speaking?"},
+ {id:"ib_neighbor", title:"The image in my neighbor", q:"Think of someone who is hard for you to love right now. Where might you catch a glimpse of the image of God in their words or actions?"},
+ {id:"ib_bearer", title:"Bearing the image", q:"Someone may meet you today hoping to see a reflection of something good, something of God. What do you want them to find?"}
 ];
 const VET_PROMPTS = [
  {id:"v_protect", title:"What service taught you", q:"What did service teach you about protecting other people? Where does that still show up in your life today?"},
@@ -315,11 +331,104 @@ const BOOKS = [
 ];
 
 /* =========================================================
+   IMAGE BEARER: Katherine's framework
+   ========================================================= */
+const ESSAY = {
+  title:"Image Bearer Reflections",
+  blocks:[
+    ["s","Genesis 1:27a","So God created mankind in his own image, in the image of God he created them…"],
+    ["s","1 Corinthians 15:48–49","As was the man of dust, so also are those who are of the dust, and as is the man of heaven, so also are those who are of heaven. Just as we have borne the image of the man of dust, we shall also bear the image of the man of heaven."],
+    ["p","As I reflect on the 9 personalities of the enneagram, I find it useful to consider a Type 10. While not part of any canon or lore that I have received, read or listened to, it is a point of regular pondering in my own mind. It started first when time and again I heard folks that identify as type 3 tell me they were actually “type 10.” A bit of a joke that allowed my mind to start a little journey. Should there be a type 10 at the very center? If one of us dust born persons were to traverse the enneagram perhaps even for a lifetime, would we land at the center? A perfected 10? I know of only one such dust born man and he goes by the name Jesus of Nazareth. Perhaps, the enneagram study is not only a study who I am and who my neighbor might be, but is most importantly a study of the fullness of God Himself, dust born and spirit born, made manifest to us in the human body Jesus Christ."],
+    ["p","It is possible to consider that the enneagram shares with us, the people of the dust, nine glimpses of the character of God. The 9 types united and together allow us to catch a mosaic picture of the many facets and attributes of God the Creator (Head Triad), God the Human (Heart Triad) and God the Spirit (Gut Triad)."],
+    ["p","This perspective offers me two initial spaces for growth. First, I am offered the opportunity to view myself through the lens of God the Creator, who formed me in his own image. I see my core type as stemming FIRST from a place of intentional and purpose-filled design. God made me for this type, to bear a slice of his character into this earthly plane. To walk through the dust with Godly purpose. Therefore, I shift from first considering my wounding to first considering my purpose. I see who God made me to be and that he has gifted an essential part of himself to me. Proceeding from this place, I choose to live into the purpose of my type, continually on a journey to reveal more and more of the image of God that I have access to in the embodiment of my enneagram type. Plainly said, as a type 8, I am able to see the protective nature of God manifest in me. I can choose to live into righteous protection, be it fierce or nurturing. I can more readily choose to protect self and others without harming. I can model myself more readily after Jesus, who spent time protecting those who could not protect themselves and ultimately shunned even protection of self for the ultimate protection of others. In a more aggressive pivot, I can reject the notion that I was formed to grapple with a core wounding and make space for owning that I was formed for a spirit filled purpose."],
+    ["s","Ephesians 2:10","For we are God's handiwork, created in Christ Jesus to do good works, which God prepared in advance for us to do."],
+    ["p","In the rejection of the premise that my type stems from a core wounding and instead stems from core purpose, I also must acknowledge that core wounding continues to co-exist. If we are formed for core purpose, then it could follow that the deepest of wounds would challenge and undermine our core purpose. Therefore, early in our years, as our child selves feel the stirrings of our spirit purpose, trapped in this dust of a body, we encounter those things and people that would grate the most severely against that purpose as it emerges. Parallel experiences of our purpose being revealed and our core wounding being born and rooted in our dusty flesh. In that, we walk the path of an ongoing internal war between manifesting our core purpose fully and managing our core wounding that have come as a result of this earthly world undermining God's purpose for us. What would it be like to consider and reflect every time we find ourselves following our falling arrow that perhaps our core purpose and our core wounding are at highest conflict. In turn, when we find ourselves rising, perhaps we have struck a balance between living our core purpose and sufficiently soothing our core wounding."],
+    ["p","This shift in considering my type as a true reflection of the image of God is enough to inspire growth and a journey towards greater wholeness; however, it is not the only gift of this type origin shift. As an image bearer I must consider what that means for others that encounter me in the hopes of encountering a reflection of the Almighty. I must also consider that part of my journey on this earth is to learn and understand the value of each type, not only because I value humanity, but because to see the full and whole essence of my God, I must engage with every aspect of him. And if I look around, he has gifted me with 9 slices of himself that I can spend time with every day. I have the opportunity to experience each human dust-bound person as also filled with inspired and intentional God purpose. I must ask myself to see the image of God somewhere in their words and actions. This is grace for the sake of humanity and grace for the sake of drawing closer to him that formed me, to the fullest understanding of my God."],
+    ["p","In short, seen through the lens of image bearing, enneagram allows me the freedom to not be defined by my wounding, but propelled by my purpose. It allows me to find God reflected inside me and in the face of every person I encounter. It allows me to struggle against the flesh as I see it binding me to my wounding so I can wrench free every now and again to reach greater purpose filled heights. It allows me to attempt to look beyond the dusty confines that cloud my vision of other humans to the image of God they are bearing to me underneath."],
+    ["c","What an amazing gift to bear his image. What an amazing responsibility. What an amazing journey."]
+  ]
+};
+/* Glimpses per type: written in the spirit of Katherine's framework (purpose first, then wounding) */
+const GLIMPSE = {
+ 1:{g:"The goodness and justice of God", triad:"gut",
+    purpose:"To call the world toward what is good, right, and whole. Ones carry a deep sense of how things are meant to be.",
+    wound:"Early on, the message landed that they were never quite good enough. The longing for goodness can harden into a cage of “should.”",
+    jesus:"Jesus turned over the tables in the temple, and he also knelt beside a woman everyone else was ready to condemn. Justice and mercy in the same hands."},
+ 2:{g:"The self-giving love of God", triad:"heart",
+    purpose:"To love freely and to notice the person everyone else walks past. Twos carry the tender, caring heart of God.",
+    wound:"Somewhere along the way, love felt like something to be earned by being useful. Giving can quietly turn into a way of asking to be loved.",
+    jesus:"Jesus took a towel and washed his friends' feet, knowing full well what was coming. Love that serves without keeping score."},
+ 3:{g:"The glory and excellence of God", triad:"heart",
+    purpose:"To show what flourishing looks like and to call out hope and potential in others. Threes carry God's delight in good work done well.",
+    wound:"Worth got tied to performance. When the doing stops, a Three can wonder if anything is left.",
+    jesus:"Before Jesus had preached a sermon or healed a single person, a voice from heaven said, “This is my beloved Son.” Loved before doing anything."},
+ 4:{g:"The creativity and depth of God", triad:"heart",
+    purpose:"To reveal beauty, meaning, and honest lament. Fours carry the heart of a God who feels deeply and creates without copying.",
+    wound:"Feeling unseen, or somehow missing what others seem to have. The longing for identity can turn into a sense of always being on the outside.",
+    jesus:"Jesus wept at the grave of his friend, even knowing what he was about to do. Grief and hope held together."},
+ 5:{g:"The wisdom and knowing of God", triad:"head",
+    purpose:"To seek truth and understanding, and to bring clarity where there is confusion. Fives carry the mind of a God who knows all things.",
+    wound:"The world felt like too much, or like it would take more than they had to give. Knowing can become a hiding place.",
+    jesus:"At twelve, Jesus sat in the temple listening and asking questions. As a man, he often withdrew to quiet places to pray. Wisdom grows in stillness."},
+ 6:{g:"The faithfulness of God", triad:"head",
+    purpose:"To stay loyal, to guard the community, and to see danger before it arrives. Sixes carry the steadfast, covenant-keeping heart of God.",
+    wound:"Feeling unsafe, or left without support when it mattered most. Watchfulness can turn into constant worry.",
+    jesus:"“I am with you always, to the very end of the age.” The One who never leaves his post."},
+ 7:{g:"The joy and abundance of God", triad:"head",
+    purpose:"To celebrate, to hope, and to see possibility where others see only walls. Sevens carry the gladness of a God who made the world good.",
+    wound:"Pain or loss felt unbearable, so the heart learned to keep moving. Joy can become a way of running from what hurts.",
+    jesus:"Jesus' first sign was turning water into wine so a wedding party could keep celebrating. God is not stingy with joy."},
+ 8:{g:"The protective strength of God", triad:"gut",
+    purpose:"To protect, defend, and stand up for those who can't stand up for themselves. Eights carry the fierce and nurturing protection of God.",
+    wound:"Betrayal, or feeling powerless when it mattered most. Strength can harden into control, and protection can harm.",
+    jesus:"Jesus protected those who could not protect themselves, and in the end laid down even his own protection for the sake of others."},
+ 9:{g:"The peace and reconciling presence of God", triad:"gut",
+    purpose:"To bring people together, to make room for every side, and to carry calm into chaos. Nines carry God's heart for shalom, the peace where all things are made whole.",
+    wound:"Feeling like their presence or voice didn't matter. Peace can turn into disappearing so no one is disturbed.",
+    jesus:"The Prince of Peace stood up in a boat, spoke to the storm, and the wind and waves went still."}
+};
+const RISE = {1:7,2:4,3:6,4:1,5:8,6:9,7:5,8:2,9:3};
+const FALL = {1:4,2:8,3:9,4:2,5:7,6:3,7:1,8:5,9:6};
+const TRIADS = {
+ head:{name:"Head Triad", types:[5,6,7], god:"God the Creator", d:"The Head types reflect the mind of the Creator, who designed all things with wisdom, foresight, and delight. Fives seek to understand, Sixes stay faithful and watchful, and Sevens see the good and the possible."},
+ heart:{name:"Heart Triad", types:[2,3,4], god:"God the Human", d:"The Heart types reflect God made flesh in Jesus, who loved, worked, wept, and was seen. Twos love, Threes shine, and Fours feel deeply."},
+ gut:{name:"Gut Triad", types:[8,9,1], god:"God the Spirit", d:"The Gut types reflect the Spirit, who moves with power, brings peace, and convicts toward what is right. Eights protect, Nines reconcile, and Ones call things back to goodness."}
+};
+
+function enneagramSVG(size=320){
+  const cx=160, cy=160, R=118, pt=n=>{ const a=(-90+ (n%9)*40)*Math.PI/180; return [cx+R*Math.cos(a), cy+R*Math.sin(a)]; };
+  const P={}; for(let n=1;n<=9;n++) P[n]=pt(n);
+  const line=seq=>seq.map((n,i)=>(i?"L":"M")+P[n][0].toFixed(1)+" "+P[n][1].toFixed(1)).join(" ");
+  const hex=line([1,4,2,8,5,7,1]), tri=line([3,6,9,3]);
+  return `<svg class="ennea" viewBox="0 0 320 320" width="100%" style="max-width:${size}px" role="img" aria-label="Enneagram with nine types and Type 10 at the center">
+    <circle cx="160" cy="160" r="${R}" fill="none" stroke="var(--line)" stroke-width="2"/>
+    <path d="${hex}" fill="none" stroke="#CFDCC8" stroke-width="1.6"/><path d="${tri}" fill="none" stroke="#CFDCC8" stroke-width="1.6"/>
+    <g transform="translate(160 160)"><circle r="30" fill="var(--mist)" stroke="var(--sage)" stroke-width="1.5"/><g transform="translate(-16 -21) scale(.5)">${leaf(64,true).replace(/<svg[^>]*>|<\/svg>/g,"")}</g></g>
+    <text x="160" y="205" text-anchor="middle" font-family="Georgia,serif" font-size="12" fill="var(--leaf-ink)" font-weight="600">10</text>
+    ${Object.keys(P).map(n=>`<a href="#type/${n}"><g class="node"><circle cx="${P[n][0]}" cy="${P[n][1]}" r="19" fill="${getComputedStyle(document.documentElement).getPropertyValue('--t'+n).trim()||"#285E34"}"/><text x="${P[n][0]}" y="${P[n][1]+5.5}" text-anchor="middle" font-family="Georgia,serif" font-size="16" font-weight="700" fill="#fff">${n}</text></g></a>`).join("")}
+  </svg>`;
+}
+
+function imagebearer(){
+  return `
+  <a class="backlink" href="#learn">${ic("back",18)} Learn</a>
+  <article class="essay">
+    <div class="eyebrow">In her own words</div>
+    <h1>${ESSAY.title}</h1>
+    <div class="byline">${leaf(22)}<span>${esc(CONFIG.OWNER_FIRST)}, ${esc(CONFIG.OWNER_CRED)}</span></div>
+    ${ESSAY.blocks.map(([k,a,b])=> k==="s" ? `<blockquote class="scripture"><p>${esc(b)}</p><cite>${esc(a)}</cite></blockquote>`
+       : k==="c" ? `<p class="closing">${esc(a)}</p>` : `<p>${esc(a)}</p>`).join("")}
+  </article>
+  <div class="card tint" style="margin-top:28px"><div class="eyebrow">Keep going</div>
+    <div class="actions" style="margin-top:6px"><a class="btn" href="#learn">See the nine glimpses ${ic("arrow",18)}</a><button class="btn secondary" data-new="ib_purpose">Reflect: purpose before wounding</button></div></div>`;
+}
+
+/* =========================================================
    ROUTING + SHELL
    ========================================================= */
 const NAV = [["home","Home","home"],["discover","Discover","compass"],["reflect","Reflect","pen"],["learn","Learn","book"],["veterans","Veterans","shield"]];
 const SECONDARY = () => [["about","About "+CONFIG.OWNER_FIRST,"user"]].concat(CONFIG.SHOW_CONTRIBUTIONS?[["support","Contribute","heart"]]:[]).concat([["data","Your data","lock"]]);
-const PARENT = {vet:"veterans",result:"discover",quiz:"discover",tiebreak:"discover",type:"learn",eight:"learn",pairs:"learn",books:"learn",entry:"reflect",about:"more",support:"more",data:"more"};
+const PARENT = {imagebearer:"learn",vet:"veterans",result:"discover",quiz:"discover",tiebreak:"discover",type:"learn",eight:"learn",pairs:"learn",books:"learn",entry:"reflect",about:"more",support:"more",data:"more"};
 
 window.addEventListener("hashchange",render);
 const go = h => { location.hash = h; };
@@ -353,7 +462,7 @@ function footer(){
 function render(){
   const [page,arg,arg2] = route();
   const root = document.getElementById("root");
-  const views = {vet,home,discover,quiz,tiebreak,result,learn,type:typePage,eight,pairs,books,reflect,entry,veterans,about,support,data,more};
+  const views = {imagebearer,vet,home,discover,quiz,tiebreak,result,learn,type:typePage,eight,pairs,books,reflect,entry,veterans,about,support,data,more};
   const fn = views[page] || home;
   root.innerHTML = shell(page, fn(arg,arg2));
   window.scrollTo(0,0);
@@ -429,10 +538,13 @@ function home(){
   return `
   <section class="hero">
     <div class="tree-wrap" id="tree" title="Tap to watch it grow"></div>
-    <div class="tree-cap"><span>Your tree grows as you do</span><span class="bar"><i style="width:${treeLeaves()/LEAF_SLOTS.length*100}%"></i></span><span>${treeLeaves()} of ${LEAF_SLOTS.length} leaves</span></div>
+    <div class="tree-cap"><span>Growing into your purpose</span><span class="bar"><i style="width:${treeLeaves()/LEAF_SLOTS.length*100}%"></i></span><span>${treeLeaves()} of ${LEAF_SLOTS.length} leaves</span></div>
     <h1 style="margin-top:18px">You're welcome here as you are.</h1>
     <p class="lead">Take what helps and grow at your own pace.</p>
+    <p class="muted" style="max-width:36ch;margin:10px auto 0">Every person bears a glimpse of the image of God. Not defined by wounding, but propelled by purpose.</p>
   </section>
+  <a class="card link feature" href="#imagebearer" style="margin-top:22px">
+    <div class="list-row">${leaf(36,true)}<div class="grow"><div class="eyebrow" style="margin:0">From ${esc(CONFIG.OWNER_FIRST)}</div><div class="t" style="font-family:var(--serif);font-size:1.12rem">Image Bearer Reflections</div><div class="m">What an amazing gift to bear his image.</div></div><span class="chev">${ic("chev",18)}</span></div></a>
 
   ${drafts.length?`<a class="card link tint" href="#entry/${drafts[0].id}">
      <div class="list-row">${leaf(30)}<div class="grow"><div class="t">Pick up where you left off</div><div class="m">${esc(drafts[0].title)} · step ${Math.min((drafts[0].stepIdx||0)+1,STEPS.length)} of ${STEPS.length}</div></div><span class="chev">${ic("chev",18)}</span></div></a>`:""}
@@ -557,9 +669,10 @@ function result(){
     <div class="list-row"><span class="tnum" style="background:${hue(last.top)};width:52px;height:52px;font-size:1.4rem">${last.top}</span>
       <div class="grow"><h1 style="margin:0">${t.name}</h1><div class="muted">with a ${last.wing} wing · ${last.top}w${last.wing}</div></div></div>
     <p class="lead" style="margin-top:16px">${esc(t.short)}</p>
+    <div class="card glimpse" style="border-left:5px solid ${hue(last.top)};margin:10px 0 0"><div class="eyebrow">The glimpse of God you may bear</div><p class="g">${esc(GLIMPSE[last.top].g)}</p><p class="small muted" style="margin:6px 0 0">${esc(GLIMPSE[last.top].purpose)}</p></div>
     <div class="actions"><button class="btn" id="useResult">Make Type ${last.top} my type</button><a class="btn secondary" href="#type/${last.top}">Read about Type ${last.top}</a></div>
   </div>
-  <div class="card tint small">This is a starting point, not a label. Read about your top three and see which feels most true. People often find their type by noticing what drives them, not just what they do. It's okay to be unsure.</div>
+  <div class="card tint small">This is a starting point, not a label. Start with purpose before wounding: read about your top three and ask which one reflects who you were made to be. People often find their type by noticing what drives them, not just what they do. It's okay to be unsure.</div>
   <h2>Your top three</h2>
   <div class="grid3">${last.order.slice(0,3).map(n=>`<a class="card link" href="#type/${n}" style="padding:16px"><span class="tnum" style="background:${hue(n)}">${n}</span><h3 style="margin-top:10px">${TYPES[n].name}</h3></a>`).join("")}</div>
   <h2>All nine scores</h2>
@@ -573,34 +686,49 @@ function result(){
 function learn(){
   return `
   <div class="eyebrow">Learn</div>
-  <h1>Understand the patterns</h1>
-  <p class="lead">The Enneagram describes nine ways of seeing the world. Everyone has some of all nine. Your type is the pattern you come back to most.</p>
-  <div class="grid2" style="margin-top:20px">
-    <a class="card link" href="#eight"><span class="ico-badge">${ic("spark")}</span><h3>The Eight with a Seven wing</h3><p class="small muted" style="margin:0">Strength, protection, and the energy to try something new.</p><span class="go">Read ${ic("arrow",16)}</span></a>
-    <a class="card link" href="#pairs"><span class="ico-badge">${ic("users")}</span><h3>Pairings</h3><p class="small muted" style="margin:0">How two types tend to work together, rated by effort.</p><span class="go">Explore ${ic("arrow",16)}</span></a>
-  </div>
+  <h1>Nine glimpses of God</h1>
+  <p class="lead">Each of the nine types bears a slice of God's character. Together they form a mosaic, a fuller picture of the One who made us in his image.</p>
+  <a class="card link feature" href="#imagebearer">
+    <div class="list-row">${leaf(40,true)}<div class="grow"><div class="eyebrow" style="margin:0">In ${esc(CONFIG.OWNER_FIRST)}'s own words</div><h3 style="margin:2px 0 0">Image Bearer Reflections</h3></div><span class="chev">${ic("chev",18)}</span></div>
+    <p class="quote" style="margin:12px 0 0">“The enneagram allows me the freedom to not be defined by my wounding, but propelled by my purpose.”</p></a>
+  <div class="center" style="margin:22px 0 4px">${enneagramSVG(330)}</div>
+  <p class="center small muted">Tap a number to explore that type. At the center sits the 10.</p>
+  <div class="card tint"><div class="eyebrow">The 10 at the center</div><p style="margin:0">If one of us, dust born, could travel the whole enneagram for a lifetime, would we land at the center? A perfected 10. Only one dust born man fits that place: Jesus of Nazareth, the fullness of every glimpse in one human life.</p></div>
+  <h2>Three triads, three ways of seeing God</h2>
+  <div class="grid3 tri">${["head","heart","gut"].map(k=>{const T=TRIADS[k];return `<div class="card" style="padding:18px"><div class="eyebrow">${T.name}</div><h3>${T.god}</h3><div style="margin:6px 0 10px">${T.types.map(n=>`<a href="#type/${n}" class="tnum" style="background:${hue(n)};width:30px;height:30px;font-size:.9rem;text-decoration:none;margin-right:4px">${n}</a>`).join("")}</div><p class="small muted" style="margin:0">${T.d}</p></div>`}).join("")}</div>
   <h2>The nine types</h2>
   <div class="card flat" style="padding:6px 18px">
     ${Object.keys(TYPES).map((n,i)=>`<a href="#type/${n}" class="list-row" style="padding:13px 0;text-decoration:none;color:inherit;${i?"border-top:1px solid var(--line-2)":""}">
-      <span class="tnum" style="background:${hue(n)}">${n}</span><div class="grow"><div class="t">${TYPES[n].name}</div><div class="m">${esc(TYPES[n].short)}</div></div><span class="chev">${ic("chev",18)}</span></a>`).join("")}
+      <span class="tnum" style="background:${hue(n)}">${n}</span><div class="grow"><div class="t">${TYPES[n].name}</div><div class="m">${esc(GLIMPSE[n].g)}</div></div><span class="chev">${ic("chev",18)}</span></a>`).join("")}
+  </div>
+  <h2>Rising and falling</h2>
+  <p>Every type has a direction it rises toward and a direction it falls toward. When we find ourselves falling, perhaps our core purpose and our core wounding are in their highest conflict. When we find ourselves rising, perhaps we've found a balance between living our purpose and soothing our wounding.</p>
+  <div class="grid2" style="margin-top:20px">
+    <a class="card link" href="#eight"><span class="ico-badge">${ic("spark")}</span><h3>The Eight with a Seven wing</h3><p class="small muted" style="margin:0">Righteous protection, fierce or nurturing, with the energy to try something new.</p><span class="go">Read ${ic("arrow",16)}</span></a>
+    <a class="card link" href="#pairs"><span class="ico-badge">${ic("users")}</span><h3>Pairings</h3><p class="small muted" style="margin:0">Seeing the image of God in the people closest to you.</p><span class="go">Explore ${ic("arrow",16)}</span></a>
   </div>
   <a class="card link" href="#books" style="margin-top:20px"><div class="list-row"><span class="ico-badge" style="margin:0">${ic("book")}</span><div class="grow"><div class="t">Books behind this app</div><div class="m">The authors and sources this app nods to</div></div><span class="chev">${ic("chev",18)}</span></div></a>`;
 }
 function typePage(n){
-  n=Number(n); const t=TYPES[n]; if(!t) return learn();
-  const prev = n===1?9:n-1, next = n===9?1:n+1;
+  n=Number(n); const t=TYPES[n], G=GLIMPSE[n]; if(!t) return learn();
+  const prev = n===1?9:n-1, next = n===9?1:n+1, T=TRIADS[G.triad];
   return `
   <a class="backlink" href="#learn">${ic("back",18)} Learn</a>
   <div class="list-row" style="margin-top:6px"><span class="tnum" style="background:${hue(n)};width:56px;height:56px;font-size:1.5rem">${n}</span>
-    <div class="grow"><div class="eyebrow" style="margin:0">Type ${n}</div><h1 style="margin:0">${t.name}</h1></div></div>
-  <p class="lead" style="margin-top:16px">${esc(t.short)}</p>
-  <div class="grid2">
-    <div class="card"><div class="eyebrow">Core desire</div><p style="margin:0">${esc(t.desire)}</p></div>
-    <div class="card"><div class="eyebrow">Core fear</div><p style="margin:0">${esc(t.fear)}</p></div>
-    <div class="card"><div class="eyebrow">At their best</div><p style="margin:0">${esc(t.best)}</p></div>
-    <div class="card"><div class="eyebrow">Under stress</div><p style="margin:0">${esc(t.stress)}</p></div>
+    <div class="grow"><div class="eyebrow" style="margin:0">Type ${n} · ${T.name}</div><h1 style="margin:0">${t.name}</h1></div></div>
+  <div class="card glimpse" style="border-left:5px solid ${hue(n)}"><div class="eyebrow">A glimpse of God</div><p class="g">${esc(G.g)}</p></div>
+  <h2>Core purpose</h2>
+  <p>${esc(G.purpose)}</p>
+  <p class="muted small">Core longing: ${esc(t.desire)}</p>
+  <h2>Core wounding</h2>
+  <p>${esc(G.wound)}</p>
+  <p class="muted small">Core fear: ${esc(t.fear)}</p>
+  <div class="grid2" style="margin-top:18px">
+    <a class="card link" href="#type/${RISE[n]}"><div class="eyebrow">${ic("arrow",14)} Rising toward ${RISE[n]}</div><p style="margin:0">${esc(t.best)}</p><p class="xs muted" style="margin:8px 0 0">Purpose lived out, wounding soothed.</p></a>
+    <a class="card link" href="#type/${FALL[n]}"><div class="eyebrow">${ic("back",14)} Falling toward ${FALL[n]}</div><p style="margin:0">${esc(t.stress)}</p><p class="xs muted" style="margin:8px 0 0">Purpose and wounding in conflict.</p></a>
   </div>
-  <div class="card tint" style="margin-top:14px"><div class="eyebrow">A step toward growth</div><p class="quote" style="margin:0">${esc(t.grow)}</p></div>
+  <div class="card tint" style="margin-top:14px"><div class="eyebrow">Seen in Jesus</div><p class="quote" style="margin:0">${esc(G.jesus)}</p></div>
+  <div class="card"><div class="eyebrow">A step toward growth</div><p style="margin:0">${esc(t.grow)}</p></div>
   ${n===8?`<a class="btn" href="#eight" style="margin-top:8px">Go deeper: the Eight with a Seven wing ${ic("arrow",18)}</a>`:""}
   <div class="actions split" style="margin-top:28px">
     <a class="btn text" href="#type/${prev}">${ic("back",18)} Type ${prev}</a>
@@ -614,6 +742,8 @@ function eight(){
   <h1>The Eight with a Seven Wing</h1>
   <p class="lead">Strong, direct, protective, and full of energy. Eights with a Seven wing tend to move fast, speak plainly, and bring life into the room.</p>
 
+  <div class="card glimpse" style="border-left:5px solid var(--t8)"><div class="eyebrow">A glimpse of God</div><p class="g">The protective strength of God</p></div>
+  <blockquote class="scripture"><p>“As a type 8, I am able to see the protective nature of God manifest in me. I can choose to live into righteous protection, be it fierce or nurturing. I can more readily choose to protect self and others without harming.”</p><cite>${esc(CONFIG.OWNER_FIRST)}, from <a href="#imagebearer">Image Bearer Reflections</a></cite></blockquote>
   <h2>Keep yourself safe so you can keep others safe</h2>
   <p>Eights often feel responsible for protecting people. That's a real strength. But nobody can protect others for long while running on empty. Rest, boundaries, and asking for help aren't signs of weakness. They're how a protector stays able to show up when it counts.</p>
   <div class="card tint"><div class="eyebrow">Try this</div><p style="margin:0">Name one thing you do to recharge. When did you last do it? What gets in the way?</p></div>
@@ -629,6 +759,8 @@ function eight(){
   <h2>What the Seven wing adds</h2>
   <p>The Seven wing brings curiosity, humor, and a willingness to try a new approach. It keeps hope alive and stops hard work from turning heavy. The risk is moving on too fast from a feeling that needs a little more time.</p>
 
+  <h2>Rising and falling</h2>
+  <p>Rising toward Two, an Eight's strength turns tender. Protection becomes care, and power makes room for others. Falling toward Five, an Eight may pull back, guard their energy, and go quiet. In those moments, purpose and wounding are pulling hardest against each other.</p>
   <h2>Signs of growth</h2>
   <p>Many Enneagram teachers describe a healthy Eight as someone whose strength becomes generous. They protect without controlling, let trusted people see their softer side, and use their power to make room for others. Under stress, an Eight may pull back, guard their energy, and go quiet. Noticing that shift early is part of the work.</p>
 
@@ -867,6 +999,7 @@ function veterans(){
   <h1>Strength looks different after service</h1>
   <p class="lead">For those who served, and for the people who love them. You're welcome here as you are.</p>
   ${crisisBlock()}
+  <p>Many who served know what it means to protect people who can't protect themselves. That calling is real, and so are the wounds that can come with it. Your purpose is still there, even on the hard days.</p>
   <h2>What's going on right now?</h2>
   <p class="muted" style="margin-top:0">Pick what fits, and you'll get a few skills that can help in the moment.</p>
   <div class="finder">${FINDER.map(f=>`<a href="#vet/finder/${f.k}">${esc(f.label)} ${ic("chev",16)}</a>`).join("")}</div>
@@ -995,7 +1128,8 @@ function vTypes(){
   <div class="eyebrow">Your type and your service</div><h1>How each type may carry service</h1>
   <p class="lead">Patterns, not boxes. Take what fits and leave the rest.</p>
   ${SERVICE_TYPES.map(([n,d,h,sk])=>`<div class="card"><div class="list-row"><span class="tnum" style="background:${hue(n)}">${n}</span><div class="grow"><div class="t">${TYPES[n].name}</div></div></div>
-    <p style="margin:12px 0 6px">${d}</p><p style="margin:0 0 10px"><b>What helps:</b> ${h}</p>${sk.map(skillLink).join(" ")}</div>`).join("")}`;
+    <p class="small" style="margin:10px 0 0;color:${hue(n)};font-weight:650">${esc(GLIMPSE[n].g)}</p>
+    <p style="margin:6px 0 6px">${d}</p><p style="margin:0 0 10px"><b>What helps:</b> ${h}</p>${sk.map(skillLink).join(" ")}</div>`).join("")}`;
 }
 function vReflect(){
   return `${vetBack()}
@@ -1094,11 +1228,12 @@ function about(){
   <div class="center" style="margin:6px 0 4px">${leaf(70,true)}</div>
   <h1 class="center">${esc(CONFIG.OWNER_FIRST)}, ${esc(CONFIG.OWNER_CRED)}</h1>
   <p class="lead center" style="max-width:34ch;margin:0 auto">You can be fully yourself here, tell the truth about what's hard, and grow without having to earn your place.</p>
-  <h2>Why this space exists</h2>
-  <p>This app is built around a simple belief: every person deserves to be welcomed as they are. Whatever you believe, however you identify, and wherever you come from, you belong here.</p>
-  <p>It's shaped by the Eight's heart for protecting people and the Seven's hope and curiosity. Keep yourself safe so you can keep showing up for others. Be honest about what's hard. Stay curious about what could come next.</p>
+  <h2>Image bearers, every one</h2>
+  <blockquote class="scripture"><p>“Seen through the lens of image bearing, enneagram allows me the freedom to not be defined by my wounding, but propelled by my purpose. It allows me to find God reflected inside me and in the face of every person I encounter.”</p><cite>${esc(CONFIG.OWNER_FIRST)}</cite></blockquote>
+  <p>This app is built on that belief. Every person who opens it bears the image of God, whatever they believe, however they identify, and wherever they come from. You belong here.</p>
+  <div class="actions"><a class="btn" href="#imagebearer">Read Image Bearer Reflections ${ic("arrow",18)}</a></div>
   <h2>About this app</h2>
-  <p>${esc(CONFIG.BUILT_BY)} built this app for his sister ${esc(CONFIG.OWNER_FIRST)}, out of respect for her work and her heart for people, especially veterans. It's based on his understanding of the books listed in the Books section.</p>`;
+  <p>${esc(CONFIG.BUILT_BY)} built this app for his sister ${esc(CONFIG.OWNER_FIRST)}, out of respect for her work and her heart for people, especially veterans. Its framework comes from ${esc(CONFIG.OWNER_FIRST)}'s own writing, along with his understanding of the books listed in the Books section. Image Bearer Reflections is ${esc(CONFIG.OWNER_FIRST)}'s original work.</p>`;
 }
 function support(){
   if(!CONFIG.SHOW_CONTRIBUTIONS) return `<a class="backlink" href="#more">${ic("back",18)} More</a><h1>Contribute</h1><p>This app is free.</p>`;
