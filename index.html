@@ -202,6 +202,22 @@ blockquote.scripture cite{font-style:normal;font-size:.85rem;color:var(--muted);
 .card.feature{background:linear-gradient(135deg,#F3F7F0,#FFFFFF);border-color:#DCE8D6}
 .ennea .node{transition:transform .15s;transform-box:fill-box;transform-origin:center;cursor:pointer} .ennea a:hover .node{transform:scale(1.12)}
 .grid3.tri{grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+
+/* ---------- The 10 ---------- */
+.ten-badge{position:relative;width:96px;height:96px;margin:0 auto;border-radius:50%;background:var(--mist);border:1.5px solid var(--sage);display:grid;place-items:center}
+.ten-badge span{position:absolute;bottom:-12px;left:50%;transform:translateX(-50%);background:var(--leaf);color:#fff;font-family:var(--serif);font-weight:700;font-size:.9rem;padding:2px 12px;border-radius:99px}
+.ten-badge::after{content:"";position:absolute;inset:-8px;border-radius:50%;border:3px solid transparent;background:var(--rainbow) border-box;-webkit-mask:linear-gradient(#000 0 0) padding-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:.5}
+.tenjump{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:20px 0 6px}
+.tenjump a{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:700;font-family:var(--serif);text-decoration:none;transition:transform .15s}
+.tenjump a:hover{transform:scale(1.12)}
+.ten-sec{border-top:1px solid var(--line);padding-top:26px;margin-top:30px;scroll-margin-top:90px}
+.ten-sec h2{font-size:1.3rem}
+.ten-p{font-family:var(--serif);font-size:1.1rem;line-height:1.8}
+.ten-sec blockquote.scripture{border-left-color:var(--c)}
+.closing-sm{font-family:var(--serif);font-size:1.35rem;color:var(--leaf-ink);font-weight:600;margin:0 0 6px}
+.ennea .center10{cursor:pointer} .ennea .ring10{animation:ring 3s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes ring{0%,100%{opacity:.25;transform:scale(1)}50%{opacity:.7;transform:scale(1.08)}}
+@media (prefers-reduced-motion:reduce){.ennea .ring10{animation:none}}
 @media print{.topbar,.bottomnav,.sidebar,.btn{display:none}}
 </style>
 </head>
@@ -296,6 +312,7 @@ const PROMPTS = [
  {id:"ib_purpose", title:"Purpose before wounding", q:"Before you think about what wounded you, think about what you were made for. Where did you see your purpose show up this week, even in a small way?"},
  {id:"ib_falling", title:"The falling arrow", q:"Think of a recent moment when you felt yourself falling into your worst patterns. What part of your purpose was being pushed against? What wound was speaking?"},
  {id:"ib_neighbor", title:"The image in my neighbor", q:"Think of someone who is hard for you to love right now. Where might you catch a glimpse of the image of God in their words or actions?"},
+ {id:"ib_ten", title:"A glimpse of Jesus", q:"Of the nine ways Jesus lived each type in full health, which one do you need most right now? What would it look like to let that part of him shape your week?"},
  {id:"ib_bearer", title:"Bearing the image", q:"Someone may meet you today hoping to see a reflection of something good, something of God. What do you want them to find?"}
 ];
 const VET_PROMPTS = [
@@ -403,10 +420,55 @@ function enneagramSVG(size=320){
   return `<svg class="ennea" viewBox="0 0 320 320" width="100%" style="max-width:${size}px" role="img" aria-label="Enneagram with nine types and Type 10 at the center">
     <circle cx="160" cy="160" r="${R}" fill="none" stroke="var(--line)" stroke-width="2"/>
     <path d="${hex}" fill="none" stroke="#CFDCC8" stroke-width="1.6"/><path d="${tri}" fill="none" stroke="#CFDCC8" stroke-width="1.6"/>
-    <g transform="translate(160 160)"><circle r="30" fill="var(--mist)" stroke="var(--sage)" stroke-width="1.5"/><g transform="translate(-16 -21) scale(.5)">${leaf(64,true).replace(/<svg[^>]*>|<\/svg>/g,"")}</g></g>
-    <text x="160" y="205" text-anchor="middle" font-family="Georgia,serif" font-size="12" fill="var(--leaf-ink)" font-weight="600">10</text>
+    <a href="#ten" aria-label="The 10 at the center: Jesus"><g class="node center10"><circle cx="160" cy="160" r="34" fill="var(--mist)" stroke="var(--sage)" stroke-width="1.5"/><circle cx="160" cy="160" r="40" fill="none" stroke="var(--sage)" stroke-width="1" opacity=".5" class="ring10"/><g transform="translate(144 136) scale(.5)">${leaf(64,true).replace(/<svg[^>]*>|<\/svg>/g,"")}</g><text x="160" y="183" text-anchor="middle" font-family="Georgia,serif" font-size="12" fill="var(--leaf-ink)" font-weight="700">10</text></g></a>
     ${Object.keys(P).map(n=>`<a href="#type/${n}"><g class="node"><circle cx="${P[n][0]}" cy="${P[n][1]}" r="19" fill="${getComputedStyle(document.documentElement).getPropertyValue('--t'+n).trim()||"#285E34"}"/><text x="${P[n][0]}" y="${P[n][1]+5.5}" text-anchor="middle" font-family="Georgia,serif" font-size="16" font-weight="700" fill="#fff">${n}</text></g></a>`).join("")}
   </svg>`;
+}
+
+
+/* ---------- The 10: Jesus, the healthy fullness of every type ---------- */
+const TEN = {
+ 1:{t:"The Good One who fulfills", p:["Perhaps no one has ever cared more about what is right than Jesus. He did not come to tear the law down. He came to fulfill it, to make whole what had been broken.","And yet his goodness never became a cage. When the crowd gathered stones, the most righteous man in the square was the one who invited them to put the stones down. Perfect, and still full of grace for those who are not. That is a One at full health."],
+    v:[["Matthew 5:17","Don't think that I came to destroy the law or the prophets. I didn't come to destroy, but to fulfill."],["John 8:7","He who is without sin among you, let him throw the first stone at her."]]},
+ 2:{t:"The Servant whose heart was already full", p:["Jesus noticed people. The woman at the well. The man waiting by the pool for thirty-eight years. The children the disciples tried to send away.","He gave himself completely, but he never gave in order to be loved. He already knew he was loved. He also knew when to step away, rest, and pray. Love that serves from a full heart, not an empty one. That is a Two at full health."],
+    v:[["Mark 10:45","For the Son of Man also came not to be served, but to serve, and to give his life as a ransom for many."]]},
+ 3:{t:"The Beloved who finished the work", p:["Before Jesus healed a single person or preached a single sermon, the Father spoke over him. His worth came first. The work came out of it.","And what work it was. He finished everything he was sent to do, not for applause or image, but for the glory of the One who sent him. Excellence rooted in being loved. That is a Three at full health."],
+    v:[["Mark 1:11","You are my beloved Son, in whom I am well pleased."],["John 17:4","I glorified you on the earth. I have accomplished the work which you have given me to do."]]},
+ 4:{t:"The Man of deep feeling", p:["Jesus was not afraid to feel. He stood at the tomb of his friend and wept, even knowing he was about to call him out alive. In the garden, he told his closest friends that his soul was crushed with grief.","He held the deepest sorrow and the surest hope at the same time, all the way to the cross and out the other side. Honest about the ache, never swallowed by it. That is a Four at full health."],
+    v:[["John 11:35","Jesus wept."],["Matthew 26:38","My soul is exceedingly sorrowful, even to death. Stay here, and watch with me."]]},
+ 5:{t:"The Wise One who gave it away", p:["At twelve years old, Jesus sat among the teachers in the temple, listening and asking questions, and everyone was amazed at his understanding. As a man, he often slipped away to quiet places to pray.","But his wisdom was never hoarded. He gave it away in stories a child could follow, and he stepped fully into the crowd when it was time. Deep knowing, freely shared. That is a Five at full health."],
+    v:[["Luke 2:46–47","They found him in the temple, sitting in the middle of the teachers, both listening to them, and asking them questions. All who heard him were amazed at his understanding and his answers."],["Luke 5:16","But he withdrew himself into the desert, and prayed."]]},
+ 6:{t:"The Faithful One who stayed", p:["Jesus knew exactly what was coming, and he stayed. In the garden his trust was tested to its limit. He asked if there was another way, and then he chose faithfulness anyway.","His last promise to his friends was that he would never leave them. Courage that doesn't come from the absence of fear, but from trust in the Father. That is a Six at full health."],
+    v:[["Luke 22:42","Father, if you are willing, remove this cup from me. Nevertheless, not my will, but yours, be done."],["Matthew 28:20","Behold, I am with you always, even to the end of the age."]]},
+ 7:{t:"The Joy-bringer who did not run", p:["The first sign Jesus ever gave was turning water into wine so a wedding could keep celebrating. He loved a good meal and good company, so much that his critics complained about it.","And yet he never ran from pain. He walked straight toward Jerusalem, knowing what waited there. Joy that doesn't need to escape is the deepest kind. That is a Seven at full health."],
+    v:[["John 10:10","I came that they may have life, and may have it abundantly."]]},
+ 8:{t:"The Protector, fierce and nurturing", p:["Here the protective nature of God shows up plainly. Jesus cleared the temple when the place of prayer had become a place of profit at the expense of the poor. Then he looked out over Jerusalem and longed to gather its people the way a hen gathers her chicks. Fierce and nurturing in the same heart.","When soldiers came for him in the garden, he stepped forward and said, let these go. He protected those who could not protect themselves, and in the end he shunned even protection of self for the ultimate protection of others. That is an Eight at full health."],
+    v:[["Matthew 23:37","How often I would have gathered your children together, even as a hen gathers her chicks under her wings."],["John 18:8","If therefore you seek me, let these go their way."],["John 10:11","I am the good shepherd. The good shepherd lays down his life for the sheep."]]},
+ 9:{t:"The Prince of Peace", p:["Jesus was not a peacekeeper who avoided conflict. He was a peacemaker. He brought tax collectors and zealots to the same table, people who should have been enemies, and made them friends.","When the storm raged and his friends panicked, he stood up and spoke peace into it. His peace was never the absence of trouble. It was his presence in the middle of it. That is a Nine at full health."],
+    v:[["Mark 4:39","He awoke, and rebuked the wind, and said to the sea, “Peace! Be still!” The wind ceased, and there was a great calm."],["John 14:27","Peace I leave with you. My peace I give to you; not as the world gives, give I to you."],["Matthew 5:9","Blessed are the peacemakers, for they shall be called children of God."]]}
+};
+function ten(){
+  return `
+  <a class="backlink" href="#learn">${ic("back",18)} Learn</a>
+  <div class="center" style="margin:8px 0 6px"><div class="ten-badge">${leaf(54,true)}<span>10</span></div></div>
+  <div class="eyebrow center">At the center</div>
+  <h1 class="center">Jesus, the fullness of every glimpse</h1>
+  <blockquote class="scripture"><p>“Should there be a type 10 at the very center? If one of us dust born persons were to traverse the enneagram perhaps even for a lifetime, would we land at the center? A perfected 10? I know of only one such dust born man and he goes by the name Jesus of Nazareth.”</p><cite>${esc(CONFIG.OWNER_FIRST)}, from <a href="#imagebearer">Image Bearer Reflections</a></cite></blockquote>
+  <p class="lead">Each of the nine types holds a slice of God's character. In Jesus, all nine come together, each one lived out in full health, with purpose fully lived and no wound in charge.</p>
+  <div class="tenjump">${Object.keys(TEN).map(n=>`<a href="#ten-${n}" style="background:${hue(n)}" data-jump10="${n}">${n}</a>`).join("")}</div>
+  ${Object.keys(TEN).map(n=>{const x=TEN[n];return `
+  <section class="ten-sec" id="ten-${n}" style="--c:${hue(n)}">
+    <div class="list-row"><span class="tnum" style="background:${hue(n)};width:46px;height:46px;font-size:1.25rem">${n}</span><div class="grow"><div class="eyebrow" style="margin:0">${esc(GLIMPSE[n].g)}</div><h2 style="margin:2px 0 0">${esc(x.t)}</h2></div></div>
+    ${x.p.map(t=>`<p class="ten-p">${esc(t)}</p>`).join("")}
+    ${x.v.map(([r,q])=>`<blockquote class="scripture"><p>${esc(q)}</p><cite>${esc(r)} (WEB)</cite></blockquote>`).join("")}
+    <a class="btn text" href="#type/${n}" style="padding-left:0">Explore Type ${n}: ${TYPES[n].name} ${ic("arrow",16)}</a>
+  </section>`}).join("")}
+  <div class="card tint center" style="margin-top:30px">
+    <p class="closing-sm">Nine glimpses. One face.</p>
+    <p class="muted small">Which glimpse of Jesus do you need most right now?</p>
+    <button class="btn" data-new="ib_ten">Reflect on it ${ic("arrow",18)}</button>
+  </div>
+  <p class="xs muted center" style="margin-top:18px">Scripture quotations are from the World English Bible (WEB), which is in the public domain.</p>`;
 }
 
 function imagebearer(){
@@ -428,7 +490,7 @@ function imagebearer(){
    ========================================================= */
 const NAV = [["home","Home","home"],["discover","Discover","compass"],["reflect","Reflect","pen"],["learn","Learn","book"],["veterans","Veterans","shield"]];
 const SECONDARY = () => [["about","About "+CONFIG.OWNER_FIRST,"user"]].concat(CONFIG.SHOW_CONTRIBUTIONS?[["support","Contribute","heart"]]:[]).concat([["data","Your data","lock"]]);
-const PARENT = {imagebearer:"learn",vet:"veterans",result:"discover",quiz:"discover",tiebreak:"discover",type:"learn",eight:"learn",pairs:"learn",books:"learn",entry:"reflect",about:"more",support:"more",data:"more"};
+const PARENT = {ten:"learn",imagebearer:"learn",vet:"veterans",result:"discover",quiz:"discover",tiebreak:"discover",type:"learn",eight:"learn",pairs:"learn",books:"learn",entry:"reflect",about:"more",support:"more",data:"more"};
 
 window.addEventListener("hashchange",render);
 const go = h => { location.hash = h; };
@@ -462,7 +524,7 @@ function footer(){
 function render(){
   const [page,arg,arg2] = route();
   const root = document.getElementById("root");
-  const views = {imagebearer,vet,home,discover,quiz,tiebreak,result,learn,type:typePage,eight,pairs,books,reflect,entry,veterans,about,support,data,more};
+  const views = {ten,imagebearer,vet,home,discover,quiz,tiebreak,result,learn,type:typePage,eight,pairs,books,reflect,entry,veterans,about,support,data,more};
   const fn = views[page] || home;
   root.innerHTML = shell(page, fn(arg,arg2));
   window.scrollTo(0,0);
@@ -692,8 +754,8 @@ function learn(){
     <div class="list-row">${leaf(40,true)}<div class="grow"><div class="eyebrow" style="margin:0">In ${esc(CONFIG.OWNER_FIRST)}'s own words</div><h3 style="margin:2px 0 0">Image Bearer Reflections</h3></div><span class="chev">${ic("chev",18)}</span></div>
     <p class="quote" style="margin:12px 0 0">“The enneagram allows me the freedom to not be defined by my wounding, but propelled by my purpose.”</p></a>
   <div class="center" style="margin:22px 0 4px">${enneagramSVG(330)}</div>
-  <p class="center small muted">Tap a number to explore that type. At the center sits the 10.</p>
-  <div class="card tint"><div class="eyebrow">The 10 at the center</div><p style="margin:0">If one of us, dust born, could travel the whole enneagram for a lifetime, would we land at the center? A perfected 10. Only one dust born man fits that place: Jesus of Nazareth, the fullness of every glimpse in one human life.</p></div>
+  <p class="center small muted">Tap a number to explore that type. Tap the 10 at the center to see Jesus in all nine.</p>
+  <a class="card link tint" href="#ten"><div class="eyebrow">The 10 at the center</div><p style="margin:0">If one of us, dust born, could travel the whole enneagram for a lifetime, would we land at the center? A perfected 10. Only one dust born man fits that place: Jesus of Nazareth, the fullness of every glimpse in one human life.</p><span class="go">See Jesus in all nine ${ic("arrow",16)}</span></a>
   <h2>Three triads, three ways of seeing God</h2>
   <div class="grid3 tri">${["head","heart","gut"].map(k=>{const T=TRIADS[k];return `<div class="card" style="padding:18px"><div class="eyebrow">${T.name}</div><h3>${T.god}</h3><div style="margin:6px 0 10px">${T.types.map(n=>`<a href="#type/${n}" class="tnum" style="background:${hue(n)};width:30px;height:30px;font-size:.9rem;text-decoration:none;margin-right:4px">${n}</a>`).join("")}</div><p class="small muted" style="margin:0">${T.d}</p></div>`}).join("")}</div>
   <h2>The nine types</h2>
@@ -1273,6 +1335,7 @@ function newReflection(pid){
 let keyHandler=null;
 function bind(page,arg,arg2){
   if(page==="vet") bindVet(arg,arg2);
+  document.querySelectorAll("[data-jump10]").forEach(a=>a.onclick=e=>{ e.preventDefault(); document.getElementById("ten-"+a.dataset.jump10).scrollIntoView({behavior:"smooth",block:"start"}); });
   if(keyHandler){ document.removeEventListener("keydown",keyHandler); keyHandler=null; }
   document.querySelectorAll("[data-new]").forEach(el=>el.addEventListener("click",()=>newReflection(el.dataset.new)));
 
