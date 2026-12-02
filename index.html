@@ -318,7 +318,10 @@ const PROMPTS = [
  {id:"ib_falling", title:"The falling arrow", q:"Think of a recent moment when you felt yourself falling into your worst patterns. What part of your purpose was being pushed against? What wound was speaking?"},
  {id:"ib_neighbor", title:"The image in my neighbor", q:"Think of someone who is hard for you to love right now. Where might you catch a glimpse of the image of God in their words or actions?"},
  {id:"ib_ten", title:"A glimpse of Jesus", q:"Of the nine ways Jesus lived each type in full health, which one do you need most right now? What would it look like to let that part of him shape your week?"},
- {id:"ib_bearer", title:"Bearing the image", q:"Someone may meet you today hoping to see a reflection of something good, something of God. What do you want them to find?"}
+ {id:"ib_driver", title:"Driver or second seat?", q:"Think about a moment from today. Was your purpose driving, or was your wounding? Maybe it was more complicated than either or. What would it look like for purpose to take the wound by the hand?"},
+ {id:"ib_shadow", title:"Checking my shadow", q:"Where might focusing on your purpose be giving a shadow part room to hide? What are you tempted to ignore that is still driving you?"},
+ {id:"ib_tender", title:"Tending the tender place", q:"Your core wounding is a tender, vulnerable place. What would it look like this week to tend it and care for it, instead of hiding it or letting it drive?"},
+ {id:"ib_bearer", title:"Stewarding the image", q:"The people you meet are also meeting you. Will they see only your wounding, or will they catch a glimpse of God's nature? How do you want to steward the part of his image you carry today?"}
 ];
 const VET_PROMPTS = [
  {id:"v_protect", title:"What service taught you", q:"What did service teach you about protecting other people? Where does that still show up in your life today?"},
@@ -333,8 +336,10 @@ const STEPS = [
  {k:"protect", label:"What were you trying to protect?", help:"A person, a feeling, a value, a relationship, or yourself."},
  {k:"next", label:"What do you want to do next?", help:"One small, real step is plenty."},
  {k:"step", label:"How do you want to carry this forward?", help:"Pick what fits. You can change it later."},
+ {k:"driver", label:"What was driving?", help:"Looking back on this moment, was purpose in the driver's seat, or was the wound? It's often more complicated than either or."},
  {k:"review", label:"Look it over", help:"Here's what you wrote. Edit anything, then finish or save it for later."}
 ];
+const DRIVER = ["My purpose","My wounding","Both, pulling against each other","I'm not sure yet"];
 const CARRY = ["Write it down","Think about it privately","Talk to someone I trust","Try one small change in a real conversation","I'm not sure yet"];
 
 const EASE = ["2-8","7-8","8-9","1-2","1-9","2-9","5-9","3-7","6-9","1-6","4-9","2-7","1-5","3-9","2-6","4-5","6-8","2-3"];
@@ -356,19 +361,64 @@ const BOOKS = [
    IMAGE BEARER: Katherine's framework
    ========================================================= */
 const ESSAY = {
-  title:"Image Bearer Reflections",
+  title:"Image Bearer Ramblings",
   blocks:[
-    ["s","Genesis 1:27a","So God created mankind in his own image, in the image of God he created them…"],
-    ["s","1 Corinthians 15:48–49","As was the man of dust, so also are those who are of the dust, and as is the man of heaven, so also are those who are of heaven. Just as we have borne the image of the man of dust, we shall also bear the image of the man of heaven."],
-    ["p","As I reflect on the 9 personalities of the enneagram, I find it useful to consider a Type 10. While not part of any canon or lore that I have received, read or listened to, it is a point of regular pondering in my own mind. It started first when time and again I heard folks that identify as type 3 tell me they were actually “type 10.” A bit of a joke that allowed my mind to start a little journey. Should there be a type 10 at the very center? If one of us dust born persons were to traverse the enneagram perhaps even for a lifetime, would we land at the center? A perfected 10? I know of only one such dust born man and he goes by the name Jesus of Nazareth. Perhaps, the enneagram study is not only a study who I am and who my neighbor might be, but is most importantly a study of the fullness of God Himself, dust born and spirit born, made manifest to us in the human body Jesus Christ."],
-    ["p","It is possible to consider that the enneagram shares with us, the people of the dust, nine glimpses of the character of God. The 9 types united and together allow us to catch a mosaic picture of the many facets and attributes of God the Creator (Head Triad), God the Human (Heart Triad) and God the Spirit (Gut Triad)."],
-    ["p","This perspective offers me two initial spaces for growth. First, I am offered the opportunity to view myself through the lens of God the Creator, who formed me in his own image. I see my core type as stemming FIRST from a place of intentional and purpose-filled design. God made me for this type, to bear a slice of his character into this earthly plane. To walk through the dust with Godly purpose. Therefore, I shift from first considering my wounding to first considering my purpose. I see who God made me to be and that he has gifted an essential part of himself to me. Proceeding from this place, I choose to live into the purpose of my type, continually on a journey to reveal more and more of the image of God that I have access to in the embodiment of my enneagram type. Plainly said, as a type 8, I am able to see the protective nature of God manifest in me. I can choose to live into righteous protection, be it fierce or nurturing. I can more readily choose to protect self and others without harming. I can model myself more readily after Jesus, who spent time protecting those who could not protect themselves and ultimately shunned even protection of self for the ultimate protection of others. In a more aggressive pivot, I can reject the notion that I was formed to grapple with a core wounding and make space for owning that I was formed for a spirit filled purpose."],
-    ["s","Ephesians 2:10","For we are God's handiwork, created in Christ Jesus to do good works, which God prepared in advance for us to do."],
-    ["p","In the rejection of the premise that my type stems from a core wounding and instead stems from core purpose, I also must acknowledge that core wounding continues to co-exist. If we are formed for core purpose, then it could follow that the deepest of wounds would challenge and undermine our core purpose. Therefore, early in our years, as our child selves feel the stirrings of our spirit purpose, trapped in this dust of a body, we encounter those things and people that would grate the most severely against that purpose as it emerges. Parallel experiences of our purpose being revealed and our core wounding being born and rooted in our dusty flesh. In that, we walk the path of an ongoing internal war between manifesting our core purpose fully and managing our core wounding that have come as a result of this earthly world undermining God's purpose for us. What would it be like to consider and reflect every time we find ourselves following our falling arrow that perhaps our core purpose and our core wounding are at highest conflict. In turn, when we find ourselves rising, perhaps we have struck a balance between living our core purpose and sufficiently soothing our core wounding."],
-    ["p","This shift in considering my type as a true reflection of the image of God is enough to inspire growth and a journey towards greater wholeness; however, it is not the only gift of this type origin shift. As an image bearer I must consider what that means for others that encounter me in the hopes of encountering a reflection of the Almighty. I must also consider that part of my journey on this earth is to learn and understand the value of each type, not only because I value humanity, but because to see the full and whole essence of my God, I must engage with every aspect of him. And if I look around, he has gifted me with 9 slices of himself that I can spend time with every day. I have the opportunity to experience each human dust-bound person as also filled with inspired and intentional God purpose. I must ask myself to see the image of God somewhere in their words and actions. This is grace for the sake of humanity and grace for the sake of drawing closer to him that formed me, to the fullest understanding of my God."],
-    ["p","In short, seen through the lens of image bearing, enneagram allows me the freedom to not be defined by my wounding, but propelled by my purpose. It allows me to find God reflected inside me and in the face of every person I encounter. It allows me to struggle against the flesh as I see it binding me to my wounding so I can wrench free every now and again to reach greater purpose filled heights. It allows me to attempt to look beyond the dusty confines that cloud my vision of other humans to the image of God they are bearing to me underneath."],
-    ["c","What an amazing gift to bear his image. What an amazing responsibility. What an amazing journey."]
-  ]
+ [
+  "s",
+  "Genesis 1:27a",
+  "So God created mankind in his own image, in the image of God he created them…"
+ ],
+ [
+  "s",
+  "1 Corinthians 15:48–49",
+  "As was the man of dust, so also are those who are of the dust, and as is the man of heaven, so also are those who are of heaven. Just as we have borne the image of the man of dust, we shall also bear the image of the man of heaven."
+ ],
+ [
+  "p",
+  "As I reflect on the 9 personalities of the enneagram, I find it useful to consider a Type 10. While not part of any canon or lore that I have received, read or listened to, it is a point of regular pondering in my own mind. It started first when time and again I heard folks that identify as type 3 tell me they were actually “type 10.” A bit of a joke that allowed my mind to start a little journey. Should there be a type 10 at the very center? If one of us dust born persons were to traverse the enneagram perhaps even for a lifetime, would we land at the center? A perfected 10? I know of only one such dust born man and he goes by the name Jesus of Nazareth. Perhaps, the enneagram study is not only a study who I am and who my neighbor might be, but is most importantly a study of the fullness of God Himself, dust born and spirit born, made manifest to us in the human body Jesus Christ."
+ ],
+ [
+  "p",
+  "It is possible to consider that the enneagram shares with us, the people of the dust, nine glimpses of the character of God. The 9 types united and together allow us to catch a mosaic picture of the many facets and attributes of God the Creator (Head Triad), God the Human (Heart Triad) and God the Spirit (Gut Triad)."
+ ],
+ [
+  "p",
+  "This perspective offers me two initial spaces for growth. First, I am offered the opportunity to view myself through the lens of God the Creator, who formed me in his own image. I see my core type as stemming FIRST from a place of intentional and purpose-filled design. God made me for this type, to bear a slice of his character into this earthly plane. To walk through the dust with Godly purpose. Therefore, I shift from first considering my wounding to first considering my purpose. I see who God made me to be and that he has gifted an essential part of himself to me. Proceeding from this place, I choose to live into the purpose of my type, continually on a journey to reveal more and more of the image of God that I have access to in the embodiment of my enneagram type. Plainly said, as a type 8, I am able to see the protective nature of God manifest in me. I can choose to live into righteous protection, be it fierce or nurturing. I can more readily choose to protect self and others without harming. I can model myself more readily after Jesus, who spent time protecting those who could not protect themselves and eventually shunned even protection of self for the ultimate protection of others. In a more aggressive pivot, I can reject the notion that I was formed to grapple with a core wounding and make space for owning that I was formed for a spirit filled purpose."
+ ],
+ [
+  "p",
+  "In an attempt to check my shadow, I have to also ask why it matters to me that purpose was given first and core wounding came swiftly second. Does this shift allow a shadow part to hide? As with any shadow, the answer has to be yes, at least in part. If I fill myself with the hubris of Godly purpose and ignore my wounding I am still driven by it. Because the purpose and the wounding are just as linked as my spirit is trapped in this dusty body. When I seek out the balance of the two and I allow my purpose to take my wounding by the hand and walk together, I let go of what sometimes feels like an obsession, or at minimum a hyper-focus on my wounding, so that it can sit second seat instead of driver."
+ ],
+ [
+  "s",
+  "Ephesians 2:10",
+  "For we are God's handiwork, created in Christ Jesus to do good works, which God prepared in advance for us to do."
+ ],
+ [
+  "p",
+  "In the rejection of the premise that my type stems from a core wounding and instead stems from core purpose, I also must acknowledge that core wounding continues to co-exist. This is where I get to exercise choice. I can examine in any given moment if I am being driven by core purpose or core wounding. However, it is likely more complicated than an “either or” dynamic. If we are formed for core purpose, then it could follow that the deepest of wounds would challenge and undermine our core purpose. Therefore, early in our years, as our child selves feel the stirrings of our spirit purpose, trapped in this dust of a body, we encounter those things and people that would grate the most severely against that purpose as it emerges. Parallel experiences of our purpose being revealed and our core wounding being born and rooted in our dusty flesh. In that, we walk the path of an ongoing internal war between manifesting our core purpose fully and managing our core wounding. The core wounding always has and will continue to undermine God's purpose for us. And yet, these are our tender places, our vulnerable places, that need tending and caring for. What would it be like to consider and reflect every time we find ourselves following our falling arrow that perhaps our core purpose and our core wounding are at highest conflict. In turn, when we find ourselves rising, perhaps we have struck a balance between living our core purpose and sufficiently soothing and cradling our core wounding."
+ ],
+ [
+  "p",
+  "Therefore, in this perspective I strive to reveal purpose and while I reject that managing my wounding is that purpose. I do not reject the wounding, but I see it as a byproduct of the core purpose. I manifest the purpose and care for the wound."
+ ],
+ [
+  "p",
+  "This shift in considering my type as a true reflection of the image of God is enough to inspire growth and a journey towards greater wholeness; however, it is not the only gift of this type origin shift. The second musing that occurs to me is this: As an image bearer I must consider what that means for others that encounter me in the hopes of encountering a reflection of the Almighty. I must also consider that part of my journey on this earth is to learn and understand the value of each type, not only because I value humanity, but because to see the full and whole essence of my God, I must engage with every aspect of him. And if I look around, he has gifted me with 9 slices of himself that I can spend time with every day. I have the opportunity to experience each human dust-bound person as also filled with inspired and intentional God purpose. I must ask myself to see the image of God somewhere in their word and action. This is grace for the sake of humanity and grace for the sake of drawing closer to him that formed me, to the fullest understanding of my God."
+ ],
+ [
+  "p",
+  "Lest I overlook the weight of sharing the image I have been tasked with bearing, it is important to circle back to the idea that these folks that I encounter are also encountering me. I have to ask myself how I will steward this portion of God's image. Will I allow my core wounding to shade and obscure my purpose? Will those I encounter see only my wounding and miss the chance to encounter a glimpse of God's nature? Every day and every movement is an opportunity to be God's hands and feet as I live my purpose filled type."
+ ],
+ [
+  "p",
+  "In short, seen through the lens of image bearing, enneagram allows me the freedom to not be defined by my wounding, but propelled by my purpose. It allows me to find God reflected inside me and in the face of every person I encounter. It allows me to struggle against the flesh as I see it binding me to my wounding so I can wrench free every now and again to reach greater purpose filled heights. It allows me to attempt to look beyond the dusty confines that cloud my vision of other humans to the image of God they are bearing to me underneath."
+ ],
+ [
+  "c",
+  "What an amazing gift to bear his image. What an amazing responsibility. What an amazing journey."
+ ]
+]
 };
 /* Glimpses per type: written in the spirit of Katherine's framework (purpose first, then wounding) */
 const GLIMPSE = {
@@ -447,7 +497,7 @@ const TEN = {
     v:[["Luke 22:42","Father, if you are willing, remove this cup from me. Nevertheless, not my will, but yours, be done."],["Matthew 28:20","Behold, I am with you always, even to the end of the age."]]},
  7:{t:"The Joy-bringer who did not run", p:["The first sign Jesus ever gave was turning water into wine so a wedding could keep celebrating. He loved a good meal and good company, so much that his critics complained about it.","And yet he never ran from pain. He walked straight toward Jerusalem, knowing what waited there. Joy that doesn't need to escape is the deepest kind. That is a Seven at full health."],
     v:[["John 10:10","I came that they may have life, and may have it abundantly."]]},
- 8:{t:"The Protector, fierce and nurturing", p:["Here the protective nature of God shows up plainly. Jesus cleared the temple when the place of prayer had become a place of profit at the expense of the poor. Then he looked out over Jerusalem and longed to gather its people the way a hen gathers her chicks. Fierce and nurturing in the same heart.","When soldiers came for him in the garden, he stepped forward and said, let these go. He protected those who could not protect themselves, and in the end he shunned even protection of self for the ultimate protection of others. That is an Eight at full health."],
+ 8:{t:"The Protector, fierce and nurturing", p:["Here the protective nature of God shows up plainly. Jesus cleared the temple when the place of prayer had become a place of profit at the expense of the poor. Then he looked out over Jerusalem and longed to gather its people the way a hen gathers her chicks. Fierce and nurturing in the same heart.","When soldiers came for him in the garden, he stepped forward and said, let these go. He protected those who could not protect themselves, and eventually he shunned even protection of self for the ultimate protection of others. That is an Eight at full health."],
     v:[["Matthew 23:37","How often I would have gathered your children together, even as a hen gathers her chicks under her wings."],["John 18:8","If therefore you seek me, let these go their way."],["John 10:11","I am the good shepherd. The good shepherd lays down his life for the sheep."]]},
  9:{t:"The Prince of Peace", p:["Jesus was not a peacekeeper who avoided conflict. He was a peacemaker. He brought tax collectors and zealots to the same table, people who should have been enemies, and made them friends.","When the storm raged and his friends panicked, he stood up and spoke peace into it. His peace was never the absence of trouble. It was his presence in the middle of it. That is a Nine at full health."],
     v:[["Mark 4:39","He awoke, and rebuked the wind, and said to the sea, “Peace! Be still!” The wind ceased, and there was a great calm."],["John 14:27","Peace I leave with you. My peace I give to you; not as the world gives, give I to you."],["Matthew 5:9","Blessed are the peacemakers, for they shall be called children of God."]]}
@@ -458,7 +508,7 @@ function ten(){
   <div class="center" style="margin:8px 0 6px"><div class="ten-badge">${leaf(54,true)}<span>10</span></div></div>
   <div class="eyebrow center">At the center</div>
   <h1 class="center">Jesus, the fullness of every glimpse</h1>
-  <blockquote class="scripture"><p>“Should there be a type 10 at the very center? If one of us dust born persons were to traverse the enneagram perhaps even for a lifetime, would we land at the center? A perfected 10? I know of only one such dust born man and he goes by the name Jesus of Nazareth.”</p><cite>${esc(CONFIG.OWNER_FIRST)}, from <a href="#imagebearer">Image Bearer Reflections</a></cite></blockquote>
+  <blockquote class="scripture"><p>“Should there be a type 10 at the very center? If one of us dust born persons were to traverse the enneagram perhaps even for a lifetime, would we land at the center? A perfected 10? I know of only one such dust born man and he goes by the name Jesus of Nazareth.”</p><cite>${esc(CONFIG.OWNER_FIRST)}, from <a href="#imagebearer">Image Bearer Ramblings</a></cite></blockquote>
   <p class="lead">Each of the nine types holds a slice of God's character. In Jesus, all nine come together, each one lived out in full health, with purpose fully lived and no wound in charge.</p>
   <div class="tenjump">${Object.keys(TEN).map(n=>`<a href="#ten-${n}" style="background:${hue(n)}" data-jump10="${n}">${n}</a>`).join("")}</div>
   ${Object.keys(TEN).map(n=>{const x=TEN[n];return `
@@ -631,7 +681,7 @@ function home(){
     <p class="muted" style="max-width:36ch;margin:10px auto 0">Every person bears a glimpse of the image of God. Not defined by wounding, but propelled by purpose.</p>
   </section>
   <a class="card link feature" href="#imagebearer" style="margin-top:22px">
-    <div class="list-row">${leaf(36,true)}<div class="grow"><div class="eyebrow" style="margin:0">From ${esc(CONFIG.OWNER_FIRST)}</div><div class="t" style="font-family:var(--serif);font-size:1.12rem">Image Bearer Reflections</div><div class="m">What an amazing gift to bear his image.</div></div><span class="chev">${ic("chev",18)}</span></div></a>
+    <div class="list-row">${leaf(36,true)}<div class="grow"><div class="eyebrow" style="margin:0">From ${esc(CONFIG.OWNER_FIRST)}</div><div class="t" style="font-family:var(--serif);font-size:1.12rem">Image Bearer Ramblings</div><div class="m">“I manifest the purpose and care for the wound.”</div></div><span class="chev">${ic("chev",18)}</span></div></a>
 
   ${drafts.length?`<a class="card link tint" href="#entry/${drafts[0].id}">
      <div class="list-row">${leaf(30)}<div class="grow"><div class="t">Pick up where you left off</div><div class="m">${esc(drafts[0].title)} · step ${Math.min((drafts[0].stepIdx||0)+1,STEPS.length)} of ${STEPS.length}</div></div><span class="chev">${ic("chev",18)}</span></div></a>`:""}
@@ -756,7 +806,7 @@ function result(){
     <div class="list-row"><span class="tnum" style="background:${hue(last.top)};width:52px;height:52px;font-size:1.4rem">${last.top}</span>
       <div class="grow"><h1 style="margin:0">${t.name}</h1><div class="muted">with a ${last.wing} wing · ${last.top}w${last.wing}</div></div></div>
     <p class="lead" style="margin-top:16px">${esc(t.short)}</p>
-    <div class="card glimpse" style="border-left:5px solid ${hue(last.top)};margin:10px 0 0"><div class="eyebrow">The glimpse of God you may bear</div><p class="g">${esc(GLIMPSE[last.top].g)}</p><p class="small muted" style="margin:6px 0 0">${esc(GLIMPSE[last.top].purpose)}</p></div>
+    <div class="card glimpse" style="border-left:5px solid ${hue(last.top)};margin:10px 0 0"><div class="eyebrow">The glimpse of God you may bear</div><p class="g">${esc(GLIMPSE[last.top].g)}</p><p class="small muted" style="margin:6px 0 0">${esc(GLIMPSE[last.top].purpose)}</p><p class="small" style="margin:8px 0 0;color:var(--leaf-ink)">Purpose in the driver's seat. The wound cared for in the second.</p></div>
     <div class="actions"><button class="btn" id="useResult">Make Type ${last.top} my type</button><a class="btn secondary" href="#type/${last.top}">Read about Type ${last.top}</a></div>
   </div>
   <div class="card tint small">This is a starting point, not a label. Start with purpose before wounding: read about your top three and ask which one reflects who you were made to be. People often find their type by noticing what drives them, not just what they do. It's okay to be unsure.</div>
@@ -776,7 +826,7 @@ function learn(){
   <h1>Nine glimpses of God</h1>
   <p class="lead">Each of the nine types bears a slice of God's character. Together they form a mosaic, a fuller picture of the One who made us in his image.</p>
   <a class="card link feature" href="#imagebearer">
-    <div class="list-row">${leaf(40,true)}<div class="grow"><div class="eyebrow" style="margin:0">In ${esc(CONFIG.OWNER_FIRST)}'s own words</div><h3 style="margin:2px 0 0">Image Bearer Reflections</h3></div><span class="chev">${ic("chev",18)}</span></div>
+    <div class="list-row">${leaf(40,true)}<div class="grow"><div class="eyebrow" style="margin:0">In ${esc(CONFIG.OWNER_FIRST)}'s own words</div><h3 style="margin:2px 0 0">Image Bearer Ramblings</h3></div><span class="chev">${ic("chev",18)}</span></div>
     <p class="quote" style="margin:12px 0 0">“The enneagram allows me the freedom to not be defined by my wounding, but propelled by my purpose.”</p></a>
   <div class="center" style="margin:22px 0 4px">${enneagramSVG(330)}</div>
   <p class="center small muted">Tap a number to explore that type. Tap the 10 at the center to see Jesus in all nine.</p>
@@ -789,7 +839,8 @@ function learn(){
       <span class="tnum" style="background:${hue(n)}">${n}</span><div class="grow"><div class="t">${TYPES[n].name}</div><div class="m">${esc(GLIMPSE[n].g)}</div></div><span class="chev">${ic("chev",18)}</span></a>`).join("")}
   </div>
   <h2>Rising and falling</h2>
-  <p>Every type has a direction it rises toward and a direction it falls toward. When we find ourselves falling, perhaps our core purpose and our core wounding are in their highest conflict. When we find ourselves rising, perhaps we've found a balance between living our purpose and soothing our wounding.</p>
+  <p>Every type has a direction it rises toward and a direction it falls toward. When we find ourselves falling, perhaps our core purpose and our core wounding are in their highest conflict. When we find ourselves rising, perhaps we've found a balance between living our purpose and soothing and cradling our wounding.</p>
+  <p class="quote">“I manifest the purpose and care for the wound.” <span class="small muted" style="font-style:normal">${esc(CONFIG.OWNER_FIRST)}</span></p>
   <div class="grid2" style="margin-top:20px">
     <a class="card link" href="#eight"><span class="ico-badge">${ic("spark")}</span><h3>The Eight with a Seven wing</h3><p class="small muted" style="margin:0">Righteous protection, fierce or nurturing, with the energy to try something new.</p><span class="go">Read ${ic("arrow",16)}</span></a>
     <a class="card link" href="#pairs"><span class="ico-badge">${ic("users")}</span><h3>Pairings</h3><p class="small muted" style="margin:0">Seeing the image of God in the people closest to you.</p><span class="go">Explore ${ic("arrow",16)}</span></a>
@@ -807,9 +858,10 @@ function typePage(n){
   <h2>Core purpose</h2>
   <p>${esc(G.purpose)}</p>
   <p class="muted small">Core longing: ${esc(t.desire)}</p>
-  <h2>Core wounding</h2>
+  <h2>Core wounding: a tender place</h2>
   <p>${esc(G.wound)}</p>
   <p class="muted small">Core fear: ${esc(t.fear)}</p>
+  <blockquote class="scripture"><p>“When I seek out the balance of the two and I allow my purpose to take my wounding by the hand and walk together… it can sit second seat instead of driver.”</p><cite>${esc(CONFIG.OWNER_FIRST)}, from <a href="#imagebearer">Image Bearer Ramblings</a></cite></blockquote>
   <div class="grid2" style="margin-top:18px">
     <a class="card link" href="#type/${RISE[n]}"><div class="eyebrow">${ic("arrow",14)} Rising toward ${RISE[n]}</div><p style="margin:0">${esc(t.best)}</p><p class="xs muted" style="margin:8px 0 0">Purpose lived out, wounding soothed.</p></a>
     <a class="card link" href="#type/${FALL[n]}"><div class="eyebrow">${ic("back",14)} Falling toward ${FALL[n]}</div><p style="margin:0">${esc(t.stress)}</p><p class="xs muted" style="margin:8px 0 0">Purpose and wounding in conflict.</p></a>
@@ -830,7 +882,7 @@ function eight(){
   <p class="lead">Strong, direct, protective, and full of energy. Eights with a Seven wing tend to move fast, speak plainly, and bring life into the room.</p>
 
   <div class="card glimpse" style="border-left:5px solid var(--t8)"><div class="eyebrow">A glimpse of God</div><p class="g">The protective strength of God</p></div>
-  <blockquote class="scripture"><p>“As a type 8, I am able to see the protective nature of God manifest in me. I can choose to live into righteous protection, be it fierce or nurturing. I can more readily choose to protect self and others without harming.”</p><cite>${esc(CONFIG.OWNER_FIRST)}, from <a href="#imagebearer">Image Bearer Reflections</a></cite></blockquote>
+  <blockquote class="scripture"><p>“As a type 8, I am able to see the protective nature of God manifest in me. I can choose to live into righteous protection, be it fierce or nurturing. I can more readily choose to protect self and others without harming.”</p><cite>${esc(CONFIG.OWNER_FIRST)}, from <a href="#imagebearer">Image Bearer Ramblings</a></cite></blockquote>
   <h2>Keep yourself safe so you can keep others safe</h2>
   <p>Eights often feel responsible for protecting people. That's a real strength. But nobody can protect others for long while running on empty. Rest, boundaries, and asking for help aren't signs of weakness. They're how a protector stays able to show up when it counts.</p>
   <div class="card tint"><div class="eyebrow">Try this</div><p style="margin:0">Name one thing you do to recharge. When did you last do it? What gets in the way?</p></div>
@@ -920,10 +972,13 @@ function entry(id){
   const p = findPrompt(r.prompt)||{q:""}, i = r.stepIdx||0, S = STEPS[i], back = r.prompt.startsWith("v_")?"veterans":"reflect";
   const isLast = i===STEPS.length-1;
   let field;
-  if(S.k==="step"){
+  if(S.k==="driver"){
+    field = `<div class="scale" id="driverPick">${DRIVER.map(c=>`<button data-v="${esc(c)}" class="${r.driver===c?"on":""}"><span class="k">${r.driver===c?ic("check",14,2.6):""}</span>${esc(c)}</button>`).join("")}</div>
+      <p class="quote small" style="margin-top:14px">“I manifest the purpose and care for the wound.” <span class="muted" style="font-style:normal">${esc(CONFIG.OWNER_FIRST)}</span></p>`;
+  } else if(S.k==="step"){
     field = `<div class="scale" id="carry">${CARRY.map(c=>`<button data-v="${esc(c)}" class="${r.step===c?"on":""}"><span class="k">${r.step===c?ic("check",14,2.6):""}</span>${esc(c)}</button>`).join("")}</div>`;
   } else if(S.k==="review"){
-    field = STEPS.slice(0,5).map((s,j)=>`<div class="card flat" style="padding:16px 18px"><div class="list-row"><div class="grow"><div class="eyebrow" style="margin:0">${s.label}</div></div><button class="btn text" data-jump="${j}" style="padding:4px 6px;min-height:0">Edit</button></div>
+    field = STEPS.slice(0,-1).map((s,j)=>`<div class="card flat" style="padding:16px 18px"><div class="list-row"><div class="grow"><div class="eyebrow" style="margin:0">${s.label}</div></div><button class="btn text" data-jump="${j}" style="padding:4px 6px;min-height:0">Edit</button></div>
       <p style="margin:4px 0 0;white-space:pre-wrap">${r[s.k]?esc(r[s.k]):`<span class="muted">Skipped</span>`}</p></div>`).join("")
       + (r.prompt==="grace"?`<div class="card tint small"><p class="quote" style="margin:0 0 6px">“My grace is sufficient for you, for my power is made perfect in weakness.”</p>2 Corinthians 12:9 (WEB). Shared from ${esc(CONFIG.OWNER_FIRST)}'s faith. Bring your own beliefs and words to this.</div>`:"");
   } else {
@@ -1087,6 +1142,8 @@ function veterans(){
   <p class="lead">For those who served, and for the people who love them. You're welcome here as you are.</p>
   ${crisisBlock()}
   <p>Many who served know what it means to protect people who can't protect themselves. That calling is real, and so are the wounds that can come with it. Your purpose is still there, even on the hard days.</p>
+  <blockquote class="scripture"><p>“These are our tender places, our vulnerable places, that need tending and caring for.”</p><cite>${esc(CONFIG.OWNER_FIRST)}</cite></blockquote>
+  <p>A wound is not proof that you're broken. It's a place that deserves care.</p>
   <h2>What's going on right now?</h2>
   <p class="muted" style="margin-top:0">Pick what fits, and you'll get a few skills that can help in the moment.</p>
   <div class="finder">${FINDER.map(f=>`<a href="#vet/finder/${f.k}">${esc(f.label)} ${ic("chev",16)}</a>`).join("")}</div>
@@ -1318,7 +1375,7 @@ function about(){
   <h2>Image bearers, every one</h2>
   <blockquote class="scripture"><p>“Seen through the lens of image bearing, enneagram allows me the freedom to not be defined by my wounding, but propelled by my purpose. It allows me to find God reflected inside me and in the face of every person I encounter.”</p><cite>${esc(CONFIG.OWNER_FIRST)}</cite></blockquote>
   <p>This app is built on that belief. Every person who opens it bears the image of God, whatever they believe, however they identify, and wherever they come from. You belong here.</p>
-  <div class="actions"><a class="btn" href="#imagebearer">Read Image Bearer Reflections ${ic("arrow",18)}</a></div>
+  <div class="actions"><a class="btn" href="#imagebearer">Read Image Bearer Ramblings ${ic("arrow",18)}</a></div>
   <h2>About this space</h2>
   <p>Grace Across the Rainbow is ${esc(CONFIG.OWNER_FIRST)}'s space for exploring the Enneagram through the lens of image bearing: purpose before wounding, and the image of God in every person. It carries her heart for people, and especially for veterans and the families who love them.</p>
   <p class="xs muted" style="margin-top:28px">App built by her brother, ${esc(CONFIG.BUILT_BY)}.</p>`;
@@ -1410,6 +1467,7 @@ function bind(page,arg,arg2){
     const setStep=n=>{ r.stepIdx=n; r._returning=false; r.updated=Date.now(); save(); render(); };
     const fld=document.getElementById("fld");
     if(fld){ const k=STEPS[r.stepIdx||0].k; fld.oninput=()=>{ r[k]=fld.value; r.updated=Date.now(); save(); flash(); }; if(window.innerWidth>700) fld.focus(); }
+    document.querySelectorAll("#driverPick button").forEach(b=>b.onclick=()=>{ r.driver = r.driver===b.dataset.v?"":b.dataset.v; r.updated=Date.now(); save(); render(); });
     document.querySelectorAll("#carry button").forEach(b=>b.onclick=()=>{ r.step = r.step===b.dataset.v?"":b.dataset.v; r.updated=Date.now(); save(); render(); });
     document.querySelectorAll("[data-jump]").forEach(b=>b.onclick=()=>setStep(Number(b.dataset.jump)));
     const g=id=>document.getElementById(id);
@@ -1430,7 +1488,7 @@ function exportTxt(){
   if(DB.selfWords) t+=`IN MY OWN WORDS\n${DB.selfWords}\n\n`;
   if(DB.results.length) t+="RESULTS\n"+DB.results.map(r=>`${fmtDate(r.date)}: Type ${r.top}w${r.wing}`).join("\n")+"\n\n";
   DB.reflections.forEach(r=>{ const p=findPrompt(r.prompt)||{q:""};
-    t+=`----------\n${r.title} (${fmtDate(r.created)})${r.status==="draft"?" [unfinished]":""}\n${p.q}\n\nMy answer: ${r.answer}\nWhat happened: ${r.what}\nWhat I was protecting: ${r.protect}\nWhat's next: ${r.next}\nCarry forward: ${r.step}\n\n`; });
+    t+=`----------\n${r.title} (${fmtDate(r.created)})${r.status==="draft"?" [unfinished]":""}\n${p.q}\n\nMy answer: ${r.answer}\nWhat happened: ${r.what}\nWhat I was protecting: ${r.protect}\nWhat's next: ${r.next}\nCarry forward: ${r.step}\nWhat was driving: ${r.driver||""}\n\n`; });
   (DB.practices||[]).forEach(p=>{ t+=`----------\nSkill practice: ${p.title} (${fmtDate(p.date)})\n`+Object.entries(p.fields).map(([k,v])=>`${k}: ${v}`).join("\n")+"\n\n"; });
   if(DB.plan&&Object.values(DB.plan).some(Boolean)) t+="----------\nMY HARD-DAY PLAN\n"+PLAN_FIELDS.map(([k,l])=>`${l}: ${DB.plan[k]||""}`).join("\n")+"\n";
   const a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([t],{type:"text/plain"})); a.download="my-reflections.txt"; document.body.appendChild(a); a.click(); a.remove();
