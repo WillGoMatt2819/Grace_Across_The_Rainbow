@@ -321,7 +321,7 @@ const pairLevel = (a,b) => { const k=[Math.min(a,b),Math.max(a,b)].join("-"); re
 const LEVEL = {ease:"Natural ease", some:"Some effort", high:"High effort"};
 
 const BOOKS = [
- ["The Wisdom of the Enneagram","Don Richard Riso & Russ Hudson","The main source behind this app's view of the types, levels of health, and growth."],
+ ["The Wisdom of the Enneagram","Don Richard Riso & Russ Hudson","A deep look at the nine types, levels of health, and the path of growth."],
  ["The Enneagram in Love and Work","Helen Palmer","How the types show up with partners, coworkers, and leaders."],
  ["Emotions and the Enneagram","Margaret Frings Keyes","How each type handles feelings like anger, fear, and shame."],
  ["The Enneagram of Parenting","Elizabeth Wagele","Seeing kids, and ourselves as parents, through the nine types."],
@@ -707,7 +707,7 @@ function learn(){
     <a class="card link" href="#eight"><span class="ico-badge">${ic("spark")}</span><h3>The Eight with a Seven wing</h3><p class="small muted" style="margin:0">Righteous protection, fierce or nurturing, with the energy to try something new.</p><span class="go">Read ${ic("arrow",16)}</span></a>
     <a class="card link" href="#pairs"><span class="ico-badge">${ic("users")}</span><h3>Pairings</h3><p class="small muted" style="margin:0">Seeing the image of God in the people closest to you.</p><span class="go">Explore ${ic("arrow",16)}</span></a>
   </div>
-  <a class="card link" href="#books" style="margin-top:20px"><div class="list-row"><span class="ico-badge" style="margin:0">${ic("book")}</span><div class="grow"><div class="t">Books behind this app</div><div class="m">The authors and sources this app nods to</div></div><span class="chev">${ic("chev",18)}</span></div></a>`;
+  <a class="card link" href="#books" style="margin-top:20px"><div class="list-row"><span class="ico-badge" style="margin:0">${ic("book")}</span><div class="grow"><div class="t">Further reading</div><div class="m">Books for going deeper on the Enneagram</div></div><span class="chev">${ic("chev",18)}</span></div></a>`;
 }
 function typePage(n){
   n=Number(n); const t=TYPES[n], G=GLIMPSE[n]; if(!t) return learn();
@@ -801,9 +801,9 @@ function pairHTML(a,b){
 function books(){
   return `
   <a class="backlink" href="#learn">${ic("back",18)} Learn</a>
-  <div class="eyebrow">Books</div><h1>The books behind this app</h1>
-  <p class="lead">A nod to the authors, not a copy of their work. Everything written in this app is original. For the full picture, read the books themselves.</p>
-  ${BOOKS.map(([t,a,d],i)=>`<div class="card" style="${i===0?"border-left:4px solid var(--leaf)":""}">${i===0?`<span class="chip" style="margin-bottom:8px">Main source</span>`:""}<h3>${esc(t)}</h3>${a?`<div class="small muted">${esc(a)}</div>`:""}<p style="margin:8px 0 0">${esc(d)}</p></div>`).join("")}`;
+  <div class="eyebrow">Further reading</div><h1>Going deeper</h1>
+  <p class="lead">Books for anyone who wants to keep learning about the Enneagram. Credit to each author for their work.</p>
+  ${BOOKS.map(([t,a,d],i)=>`<div class="card"><h3>${esc(t)}</h3>${a?`<div class="small muted">${esc(a)}</div>`:""}<p style="margin:8px 0 0">${esc(d)}</p></div>`).join("")}`;
 }
 
 /* =========================================================
@@ -1220,7 +1220,7 @@ function more(){
   <div class="card flat" style="padding:4px 18px">
     ${SECONDARY().map(([k,l,i],j)=>`<a href="#${k}" class="list-row" style="padding:15px 0;text-decoration:none;color:inherit;${j?"border-top:1px solid var(--line-2)":""}"><span class="ico-badge" style="margin:0;width:38px;height:38px">${ic(i,20)}</span><div class="grow t">${esc(l)}</div><span class="chev">${ic("chev",18)}</span></a>`).join("")}
   </div>
-  <a class="card link" href="#books"><div class="list-row"><span class="ico-badge" style="margin:0">${ic("book")}</span><div class="grow t">Books behind this app</div><span class="chev">${ic("chev",18)}</span></div></a>`;
+  <a class="card link" href="#books"><div class="list-row"><span class="ico-badge" style="margin:0">${ic("book")}</span><div class="grow t">Further reading</div><span class="chev">${ic("chev",18)}</span></div></a>`;
 }
 function about(){
   return `
@@ -1232,8 +1232,9 @@ function about(){
   <blockquote class="scripture"><p>“Seen through the lens of image bearing, enneagram allows me the freedom to not be defined by my wounding, but propelled by my purpose. It allows me to find God reflected inside me and in the face of every person I encounter.”</p><cite>${esc(CONFIG.OWNER_FIRST)}</cite></blockquote>
   <p>This app is built on that belief. Every person who opens it bears the image of God, whatever they believe, however they identify, and wherever they come from. You belong here.</p>
   <div class="actions"><a class="btn" href="#imagebearer">Read Image Bearer Reflections ${ic("arrow",18)}</a></div>
-  <h2>About this app</h2>
-  <p>${esc(CONFIG.BUILT_BY)} built this app for his sister ${esc(CONFIG.OWNER_FIRST)}, out of respect for her work and her heart for people, especially veterans. Its framework comes from ${esc(CONFIG.OWNER_FIRST)}'s own writing, along with his understanding of the books listed in the Books section. Image Bearer Reflections is ${esc(CONFIG.OWNER_FIRST)}'s original work.</p>`;
+  <h2>About this space</h2>
+  <p>Grace Across the Rainbow is ${esc(CONFIG.OWNER_FIRST)}'s space for exploring the Enneagram through the lens of image bearing: purpose before wounding, and the image of God in every person. It carries her heart for people, and especially for veterans and the families who love them.</p>
+  <p class="xs muted" style="margin-top:28px">App built by her brother, ${esc(CONFIG.BUILT_BY)}.</p>`;
 }
 function support(){
   if(!CONFIG.SHOW_CONTRIBUTIONS) return `<a class="backlink" href="#more">${ic("back",18)} More</a><h1>Contribute</h1><p>This app is free.</p>`;
