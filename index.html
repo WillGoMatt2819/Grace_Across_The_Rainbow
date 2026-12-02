@@ -223,6 +223,7 @@ blockquote.scripture cite{font-style:normal;font-size:.85rem;color:var(--muted);
 .leafhow summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:4px;color:var(--leaf);font-weight:600;font-size:.88rem;padding:4px 8px;border-radius:8px}
 .leafhow summary::-webkit-details-marker{display:none}
 .leafhow summary svg{transition:transform .2s} .leafhow[open] summary svg{transform:rotate(90deg)}
+.leafrow:hover .t,.leafrow:hover .grow{color:var(--leaf-ink)} .leafrow .chev{margin-left:4px}
 @media print{.topbar,.bottomnav,.sidebar,.btn{display:none}}
 </style>
 </head>
@@ -281,7 +282,7 @@ const hue = n => `var(--t${n})`;
    ========================================================= */
 const blank = () => ({onboarded:false, selfWords:"", typeGuess:"", answers:{}, qIdx:0, results:[], reflections:[], practices:[], plan:{}});
 let DB = load();
-if(DB.qv!==2){ DB.answers={}; DB.qIdx=0; DB.tie=null; DB.qv=2; save(); }
+if(DB.qv!==3){ DB.answers={}; DB.qIdx=0; DB.tie=null; DB.core=[]; DB.qv=3; save(); }
 function load(){ try{ const r=localStorage.getItem(CONFIG.STORAGE_KEY); return r?Object.assign(blank(),JSON.parse(r)):blank(); }catch(e){ return blank(); } }
 function save(){ try{ localStorage.setItem(CONFIG.STORAGE_KEY,JSON.stringify(DB)); }catch(e){} }
 const esc = s => String(s ?? "").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -302,9 +303,10 @@ const TYPES = {
  8:{name:"The Challenger", short:"Strong, direct, protective.", desire:"To protect themselves and stay in charge of their own life.", fear:"Being harmed, controlled, or powerless.", best:"Big-hearted, fair, and using strength to lift others up.", stress:"Forceful, guarded, and pushing people away.", grow:"Let a few trusted people see the softer side. That takes strength too.", brings:"strength and protection", needs:"honesty and respect"},
  9:{name:"The Peacemaker", short:"Easygoing, accepting, steady.", desire:"To have peace inside and around them.", fear:"Conflict and losing connection.", best:"Calm, present, and able to bring people together.", stress:"Numb, stubborn, and putting off what matters.", grow:"Your voice matters. Say what you want, even in small ways.", brings:"calm and acceptance", needs:"gentle encouragement"}
 };
-const ITEMS = [[1,"If a job's worth doing, I want it done right, not just done."],[2,"I notice what people need, often before they do."],[3,"I set goals and go after them hard."],[4,"I feel things more deeply than most people I know."],[5,"I need time alone to recharge, or I run out of gas."],[6,"I think about what could go wrong so I'm ready if it does."],[7,"I'm always up for something new."],[8,"If something's unfair, I'm going to say it out loud."],[9,"I can see everyone's side, sometimes so well I lose track of mine."],[1,"I catch mistakes other people walk right past."],[2,"When someone's hurting, my first move is to help."],[3,"I know how to come across well, depending on who's in the room."],[4,"I often feel like nobody fully gets me."],[5,"I want to understand how something works before I jump in."],[6,"Trust is earned with me, and it takes time."],[7,"When life gets heavy, I look for the bright side or a way out."],[8,"I protect people who can't protect themselves."],[9,"I'll go along with things to keep the peace."],[1,"I'm hardest on myself, long before anyone else gets the chance."],[2,"Saying no to someone who needs me makes me feel guilty."],[3,"Falling short in front of other people is one of my worst feelings."],[4,"I'd rather be real and hurting than fake and fine."],[5,"I keep my feelings to myself until I've thought them through."],[6,"Once I'm loyal to you, I'm in it for the long haul."],[7,"I keep my options open because getting boxed in feels awful."],[8,"I don't like being told what to do, especially by people I don't respect."],[9,"Conflict makes me want to check out."],[1,"When people break the rules and get away with it, it eats at me."],[2,"I want the people I care about to know they can count on me."],[3,"I'm happiest when I'm getting things done and it shows."],[4,"I notice what's missing more than what's there."],[5,"Too many demands on my time or energy make me want to pull back."],[6,"I question people in charge until I know they're solid."],[7,"I get bored fast when things drag on."],[8,"I'd rather deal with conflict head-on than let it fester."],[9,"I put off what matters to me and handle everyone else's stuff first."],[1,"There's a voice in my head that keeps score on what I did wrong."],[2,"I'm better at taking care of others than letting them take care of me."],[3,"Slowing down feels like falling behind."],[4,"Being ordinary sounds worse to me than being in pain."],[5,"I'd rather watch and learn than be in the middle of things."],[6,"I second-guess my decisions, even after I've made them."],[7,"I have more ideas and plans than I have time for."],[8,"People tell me I'm intimidating, even when I'm not trying to be."],[9,"When I'm pushed, I get quietly stubborn instead of loud."],[1,"It's hard to relax when something still isn't fixed."],[2,"If I give and give and nobody notices, I start to feel resentful."],[3,"I'll push my feelings aside to get the job done."],[4,"My moods can shift a lot, and they color everything."],[5,"I feel safest when I know enough to handle what's coming."],[6,"I feel better when I know who has my back."],[7,"Sitting with sadness or pain for very long is really hard for me."],[8,"Showing weakness feels risky, so I keep my soft side for a few people."],[9,"I'm the calm one when everyone else is stirred up."],[1,"Being told I'm wrong stings more than I let on."],[2,"It matters to me to be close to people and important in their lives."],[3,"How I'm seen at work or in my community matters a lot to me."],[4,"I'm drawn to things that feel meaningful, honest, or beautiful."],[5,"People sometimes think I'm cold when I'm really just processing."],[6,"When things feel shaky, I either freeze up or push back hard."],[7,"I can make almost anything fun."],[8,"I go big: big energy, big effort, big feelings."],[9,"It's hard for me to know what I want until someone asks."],[1,"I hold my anger in because blowing up doesn't feel like the right thing to do."],[2,"I can tell how someone feels the minute I walk into the room."],[3,"I can turn almost any situation into a chance to come out ahead."],[4,"I sometimes envy people who seem to have what I don't."],[5,"I keep my needs small so I don't have to depend on anyone."],[6,"I'm steady in a crisis because I've already pictured it."],[7,"I sometimes jump to the next thing before I finish the last one."],[8,"I respect people who are straight with me, even when it's hard to hear."],[9,"When things feel heavy, I numb out with routines, screens, or staying busy."],[1,"At my best, I stand for what's fair and I'm patient with people who are still learning."],[2,"At my best, I help without needing anything back, and I'm honest about what I need."],[3,"At my best, I'm real about who I am, not just what I've accomplished."],[4,"At my best, I turn what I've been through into something that helps others feel less alone."],[5,"At my best, I share what I know and show up even before I feel fully ready."],[6,"At my best, I'm brave, steady, and I trust my own judgment."],[7,"At my best, I'm grateful, present, and I stick with what matters."],[8,"At my best, I use my strength to lift people up and make room for them."],[9,"At my best, I'm present, I speak up, and I bring people together."]];
+const ITEMS = [[1, "When something is done wrong, it bugs me even after everyone else has moved on.", 0], [5, "After a lot of time with people, I need to be alone, or I'm running on fumes.", 0], [9, "I often realize hours later that I went along with something I didn't actually want.", 0], [4, "Ordinary feels worse to me than painful.", 0], [2, "I'm fine letting people handle their own problems, even when I could help.", 1], [8, "If I see someone being pushed around, I step in before I've thought about what it might cost me.", 0], [3, "If I'm not getting something done, I feel like I'm wasting myself.", 0], [7, "When a feeling gets heavy, I'm already looking for something to lift it.", 0], [2, "I know what the people around me need, sometimes before I know what I need.", 0], [6, "I trust new people easily and rarely think about what could go wrong.", 1], [6, "Even when things are going well, part of me is waiting for the other shoe to drop.", 0], [5, "I'd rather understand something completely before I touch it.", 0], [9, "I'd rather keep the peace than win the argument.", 0], [4, "I often feel like I'm on the outside looking in, even with people who love me.", 0], [1, "I'm comfortable leaving things a little messy if it means I get to rest.", 1], [8, "I'd rather have it out face to face than let something fester.", 0], [3, "I'll put my feelings on hold until the job is finished, sometimes for a long time.", 0], [7, "Being stuck with no options is one of the worst feelings I know.", 0], [2, "If I'm honest, I sometimes help so people will want me around.", 0], [5, "I jump into new things without needing to know much first.", 1], [6, "I test people before I trust them, sometimes without realizing it.", 0], [1, "I redo things other people would call good enough.", 0], [9, "When conflict starts, I want to check out.", 0], [4, "I'd rather sit in a hard feeling than pretend I'm fine.", 0], [9, "I say exactly what I want, even when it causes friction.", 1], [8, "Being respected matters more to me than being liked.", 0], [3, "I quietly adjust how I come across so the people in the room think well of me.", 0], [7, "I start new things more easily than I finish them.", 0], [2, "It hurts more than I admit when I give a lot and nobody notices.", 0], [4, "I'm content blending in with the crowd.", 1], [6, "I second-guess a decision even after I've made it.", 0], [1, "I'd rather be right than keep the peace.", 0], [5, "Too many people needing things from me makes me want to disappear.", 0], [4, "I notice what's missing in my life more than what's there.", 0], [8, "I'm comfortable letting someone else take the lead, even when I think I could do it better.", 1], [8, "Showing weakness feels dangerous, so only a few people see my soft side.", 0], [3, "Failing where people can see it is one of my worst fears.", 0], [7, "I'd rather have too many plans than not enough.", 0], [2, "I'll drop my own plans if someone I care about needs me.", 0], [3, "I'm happy doing good work even if no one ever knows I did it.", 1], [6, "I question people in charge until they prove they're solid.", 0], [1, "Even when I'm relaxing, part of me is noticing what still needs fixing.", 0], [5, "I sort out my feelings later, by myself, not in the moment.", 0], [9, "It's hard for me to know what I want until someone asks.", 0], [7, "I can sit with sadness for a long time without needing a distraction.", 1], [8, "When someone tries to control me, I push back hard, even on small things.", 0], [3, "I'd rather be admired than understood.", 0], [7, "When something hurts, I find the bright side quickly, sometimes too quickly.", 0], [2, "I feel uncomfortable when someone tries to take care of me.", 0], [6, "I make big decisions quickly and don't look back.", 1], [6, "Once I'm loyal to someone, it takes a lot for me to walk away.", 0], [1, "I get angry at myself for small mistakes no one else noticed.", 0], [5, "I keep my needs small so I don't have to depend on anyone.", 0], [9, "I take care of everyone else's stuff and put off what matters to me.", 0], [1, "When I make a mistake, I let it go pretty quickly.", 1], [4, "Being truly understood matters more to me than being liked.", 0], [3, "Rest feels like falling behind.", 0], [7, "Routine wears on me faster than it does on most people.", 0], [2, "Saying no to someone who needs me can keep me up at night.", 0], [5, "I feel energized after a long day full of people.", 1], [6, "When I'm scared, I either freeze or push back hard, and I don't always know which it'll be.", 0], [1, "It's hard for me to enjoy something until the work is finished.", 0], [5, "People sometimes call me distant when I'm really just thinking.", 0], [9, "When people push me, I get quietly stubborn instead of loud.", 0], [9, "I bring up a problem the moment I notice it.", 1], [4, "My mood can change the color of an entire day.", 0], [8, "People tell me I'm intense when I think I'm just being honest.", 0], [7, "I turn bad news into something positive almost automatically.", 0], [2, "I'd rather be close and needed than respected from a distance.", 0], [4, "My feelings stay pretty steady from day to day.", 1], [6, "I feel safest when I know exactly who has my back.", 0], [1, "When people bend the rules and it pays off for them, it really bothers me.", 0], [5, "I'd rather watch from the edge than be in the middle of things.", 0], [9, "When life feels heavy, I numb out with routines, screens, or staying busy.", 0], [8, "I tend to back down when someone pushes me.", 1], [4, "I sometimes envy people who seem to have something I don't.", 0], [8, "I'd rather be in charge than depend on someone else to get it right.", 0], [3, "When someone asks how I'm doing, I usually talk about what I'm working on.", 0], [3, "I don't care much how I come across to people I've just met.", 1], [7, "I'm happiest when every day looks pretty much the same.", 1], [2, "I don't need to be important to anyone to feel good about myself.", 1]];
 const TIEBREAK = {"1": ["I need things to be right.", "My biggest fear is being wrong or bad.", "Under pressure, I get critical and rigid.", "What drives me is doing the right thing."], "2": ["I need to be needed.", "My biggest fear is being unwanted.", "Under pressure, I over-give and then feel unseen.", "What drives me is being close and helpful to people."], "3": ["I need to be seen as capable.", "My biggest fear is being a failure.", "Under pressure, I work harder and hide how I feel.", "What drives me is succeeding and being respected for it."], "4": ["I need to be understood.", "My biggest fear is having no real identity.", "Under pressure, I pull into my feelings.", "What drives me is being true to myself."], "5": ["I need to understand.", "My biggest fear is being helpless or overwhelmed.", "Under pressure, I pull back and shut down.", "What drives me is knowing enough to handle things."], "6": ["I need to feel safe and backed up.", "My biggest fear is facing things alone without support.", "Under pressure, I get anxious and suspicious.", "What drives me is security and loyalty."], "7": ["I need freedom and options.", "My biggest fear is being stuck in pain.", "Under pressure, I scatter and look for a way out.", "What drives me is excitement and possibility."], "8": ["I need to be in charge of my own life.", "My biggest fear is being controlled or hurt.", "Under pressure, I push harder and get forceful.", "What drives me is protecting myself and my people."], "9": ["I need peace.", "My biggest fear is conflict and losing connection.", "Under pressure, I check out and go along.", "What drives me is keeping things calm and together."]};
 const TIE_LABELS = ["Which is more true?","Which fear hits closer to home?","Which sounds more like you under pressure?","What drives you more?"];
+const CORE_ORDER = [4,8,2,6,9,1,7,3,5];
 const SCALE = ["Not me","Rarely me","Sometimes me","Often me","That's me"];
 
 const PROMPTS = [
@@ -545,7 +547,7 @@ function imagebearer(){
    ========================================================= */
 const NAV = [["home","Home","home"],["discover","Discover","compass"],["reflect","Reflect","pen"],["learn","Learn","book"],["veterans","Veterans","shield"]];
 const SECONDARY = () => [["about","About "+CONFIG.OWNER_FIRST,"user"]].concat(CONFIG.SHOW_CONTRIBUTIONS?[["support","Contribute","heart"]]:[]).concat([["data","Your data","lock"]]);
-const PARENT = {ten:"learn",imagebearer:"learn",vet:"veterans",result:"discover",quiz:"discover",tiebreak:"discover",type:"learn",eight:"learn",pairs:"learn",books:"learn",entry:"reflect",about:"more",support:"more",data:"more"};
+const PARENT = {core:"discover",ten:"learn",imagebearer:"learn",vet:"veterans",result:"discover",quiz:"discover",tiebreak:"discover",type:"learn",eight:"learn",pairs:"learn",books:"learn",entry:"reflect",about:"more",support:"more",data:"more"};
 
 window.addEventListener("hashchange",render);
 const go = h => { location.hash = h; };
@@ -579,7 +581,7 @@ function footer(){
 function render(){
   const [page,arg,arg2] = route();
   const root = document.getElementById("root");
-  const views = {ten,imagebearer,vet,home,discover,quiz,tiebreak,result,learn,type:typePage,eight,pairs,books,reflect,entry,veterans,about,support,data,more};
+  const views = {core,ten,imagebearer,vet,home,discover,quiz,tiebreak,result,learn,type:typePage,eight,pairs,books,reflect,entry,veterans,about,support,data,more};
   const fn = views[page] || home;
   root.innerHTML = shell(page, fn(arg,arg2));
   window.scrollTo(0,0);
@@ -608,19 +610,20 @@ function treeLeaves(){
   const last = DB.results.length>0, answered = Object.keys(DB.answers).length;
   const done = DB.reflections.filter(r=>r.status==="done").length;
   const started = DB.reflections.length;
-  let n = 6 + Math.round(answered/ITEMS.length*4) + (last?3:0) + (DB.typeGuess?1:0) + (DB.selfWords.trim()?1:0) + Math.min(started,2) + done*2;
+  let n = 3 + Math.round(answered/ITEMS.length*4) + (last?3:0) + (DB.typeGuess?1:0) + (DB.selfWords.trim()?1:0) + Math.min(started,2) + done*2;
   return Math.min(n, LEAF_SLOTS.length);
 }
 
 function leafRows(){
   const answered=Object.keys(DB.answers).length, done=DB.reflections.filter(r=>r.status==="done").length;
+  const draft=DB.reflections.filter(r=>r.status==="draft").sort((a,b)=>b.updated-a.updated)[0];
   return [
-    ["Answer the Discover statements","+4", answered>=ITEMS.length || DB.results.length>0],
-    ["Get your Discover result","+3", DB.results.length>0],
-    ["Choose your type on Home","+1", !!DB.typeGuess],
-    ["Describe yourself in your own words","+1", !!DB.selfWords.trim()],
-    ["Start a reflection (up to 2)","+1 each", DB.reflections.length>=2],
-    ["Finish a reflection","+2 each", done>0]
+    ["Answer the Discover statements","+4", answered>=ITEMS.length || DB.results.length>0, "#"+(answered>0&&answered<ITEMS.length?"quiz":"discover")],
+    ["Get your Discover result","+3", DB.results.length>0, DB.results.length?"#result":"#discover"],
+    ["Choose your type on Home","+1", !!DB.typeGuess, "focus:typeGuess"],
+    ["Describe yourself in your own words","+1", !!DB.selfWords.trim(), "focus:selfWords"],
+    ["Start a reflection (up to 2)","+1 each", DB.reflections.length>=2, "#reflect"],
+    ["Finish a reflection","+2 each", done>0, draft?"#entry/"+draft.id:"#reflect"]
   ];
 }
 function treeSVG(){
@@ -672,8 +675,8 @@ function home(){
     <details class="leafhow">
       <summary>How leaves grow ${ic("chev",14)}</summary>
       <div class="card flat" style="text-align:left;margin:10px 0 0;padding:6px 18px">
-        ${leafRows().map(([t,n,done],i)=>`<div class="list-row" style="padding:10px 0;${i?"border-top:1px solid var(--line-2)":""}"><span class="tnum" style="width:26px;height:26px;font-size:.8rem;background:${done?"var(--leaf)":"var(--line)"};color:${done?"#fff":"var(--ink-2)"}">${done?ic("check",13,2.6):""}</span><div class="grow small">${t}</div><span class="chip">${n}</span></div>`).join("")}
-        <p class="xs muted" style="margin:10px 0 8px">Every tree starts with 6 leaves. Tap the tree anytime to watch it grow.</p>
+        ${leafRows().map(([t,n,done,href],i)=>`<a ${href.startsWith("focus:")?`href="#home" data-focus="${href.slice(6)}"`:`href="${href}"`} class="list-row leafrow" style="padding:10px 0;text-decoration:none;color:inherit;${i?"border-top:1px solid var(--line-2)":""}"><span class="tnum" style="width:26px;height:26px;font-size:.8rem;background:${done?"var(--leaf)":"var(--line)"};color:${done?"#fff":"var(--ink-2)"}">${done?ic("check",13,2.6):""}</span><div class="grow small">${t}</div><span class="chip">${n}</span><span class="chev">${ic("chev",16)}</span></a>`).join("")}
+        <p class="xs muted" style="margin:10px 0 8px">Every tree starts with 3 leaves. Tap any step to go there, or tap the tree to watch it grow.</p>
       </div>
     </details>
     <h1 style="margin-top:18px">You're welcome here as you are.</h1>
@@ -725,6 +728,8 @@ function discover(){
     <h3>A few ground rules</h3>
     <ul class="clean" style="margin:0">
       <li>Answer how you really are, not how you think you should be.</li>
+      <li>Save “That's me” for what's true even on a good day, when no one's watching.</li>
+      <li>At the end, you'll pick the three things that drive you most.</li>
       <li>Think about your whole adult life, at home and at work, not just this week.</li>
       <li>If something doesn't fit, skip it. No harm done.</li>
       <li>If your top two come out close, you'll get a few quick tie-breakers.</li>
@@ -760,18 +765,40 @@ function quiz(){
   <p class="xs muted center">Tip: on a keyboard, press 1 to 5.</p>`;
 }
 function score(){
-  const s={},c={}; for(let n=1;n<=9;n++){s[n]=0;c[n]=0;}
-  ITEMS.forEach(([t],i)=>{ if(DB.answers[i]){ s[t]+=DB.answers[i]; c[t]++; } });
-  const avg={}; for(let n=1;n<=9;n++) avg[n]=c[n]?s[n]/c[n]:0;
+  const vals=[]; ITEMS.forEach((it,i)=>{ if(DB.answers[i]) vals.push(DB.answers[i]); });
+  const mean = vals.length ? vals.reduce((x,y)=>x+y,0)/vals.length : 3;
+  const sum={},c={}; for(let n=1;n<=9;n++){sum[n]=0;c[n]=0;}
+  ITEMS.forEach(([t,,rev],i)=>{ const v=DB.answers[i]; if(!v) return; sum[t]+= rev ? (mean - v) : (v - mean); c[t]++; });
+  const avg={}; for(let n=1;n<=9;n++) avg[n]=c[n]?sum[n]/c[n]:0;
+  (DB.core||[]).forEach((t,k)=>{ avg[t]+= [0.6,0.4,0.2][k]||0; });
   const order=Object.keys(avg).map(Number).sort((a,b)=>avg[b]-avg[a]);
   const top=order[0], L=top===1?9:top-1, R=top===9?1:top+1;
-  return {avg, order, top, wing: avg[L]>=avg[R]?L:R};
+  const flat = vals.length ? vals.filter(v=>v>=4).length/vals.length > 0.75 : false;
+  return {avg, order, top, wing: avg[L]>=avg[R]?L:R, flat};
 }
 function finishQuiz(){
   if(Object.keys(DB.answers).length < Math.ceil(ITEMS.length/2)){ DB.qIdx=0; save(); toast("Answer at least half of the statements for a useful result."); go("discover"); return; }
-  const sc=score(); DB.qIdx=0;
-  if(sc.avg[sc.order[0]]-sc.avg[sc.order[1]] < 0.4){ DB.tie={a:sc.order[0], b:sc.order[1], i:0, picks:[]}; save(); go("tiebreak"); return; }
+  DB.qIdx=0; DB.core=DB.core||[]; save(); go("core");
+}
+function finalizeDiscover(){
+  const sc=score();
+  if(sc.avg[sc.order[0]]-sc.avg[sc.order[1]] < 0.3){ DB.tie={a:sc.order[0], b:sc.order[1], i:0, picks:[]}; save(); go("tiebreak"); return; }
   saveResult(sc);
+}
+function core(){
+  const picks=DB.core||[];
+  return `
+  <div class="list-row" style="margin-bottom:10px"><span class="eyebrow" style="margin:0">Last step</span><span class="grow"></span><span class="muted small">${picks.length} of 3 chosen</span></div>
+  <div class="progress"><i style="width:100%"></i></div>
+  <div class="fade">
+    <p class="quiz-q" style="min-height:0;margin:22px 0 8px">What drives you most?</p>
+    <p class="muted" style="margin-top:0">Pick up to three, in order. Tap your strongest first. Tap again to remove.</p>
+    <div class="scale" id="corePick">${CORE_ORDER.map(t=>{const k=picks.indexOf(t);return `<button data-t="${t}" class="${k>=0?"on":""}"><span class="k">${k>=0?k+1:""}</span>${esc(TIEBREAK[t][3])}</button>`}).join("")}</div>
+  </div>
+  <div class="actions split">
+    <button class="btn text" id="coreBack">${ic("back",18)} Back to statements</button>
+    <button class="btn" id="coreDone">${picks.length?"See my results":"Skip"} ${ic("arrow",18)}</button>
+  </div>`;
 }
 function saveResult(sc){ DB.results.push({date:Date.now(),...sc}); DB.tie=null; save(); go("result"); }
 function tiebreak(){
@@ -798,7 +825,7 @@ function finishTie(){
 function result(){
   const last = DB.results[DB.results.length-1];
   if(!last) return `<h1>No results yet</h1><a class="btn" href="#discover">Go to Discover</a>`;
-  const t = TYPES[last.top], max = Math.max(...Object.values(last.avg),1);
+  const t = TYPES[last.top], vals=Object.values(last.avg), mx=Math.max(...vals), mn=Math.min(...vals), span=(mx-mn)||1;
   return `
   <a class="backlink" href="#discover">${ic("back",18)} Discover</a>
   <div class="card" style="border-top:5px solid ${hue(last.top)}">
@@ -809,11 +836,12 @@ function result(){
     <div class="card glimpse" style="border-left:5px solid ${hue(last.top)};margin:10px 0 0"><div class="eyebrow">The glimpse of God you may bear</div><p class="g">${esc(GLIMPSE[last.top].g)}</p><p class="small muted" style="margin:6px 0 0">${esc(GLIMPSE[last.top].purpose)}</p><p class="small" style="margin:8px 0 0;color:var(--leaf-ink)">Purpose in the driver's seat. The wound cared for in the second.</p></div>
     <div class="actions"><button class="btn" id="useResult">Make Type ${last.top} my type</button><a class="btn secondary" href="#type/${last.top}">Read about Type ${last.top}</a></div>
   </div>
+  ${last.flat?`<div class="card small" style="border-left:4px solid var(--t3)"><b>You agreed with most statements.</b> That&#39;s common, and it can blur the result. If this doesn&#39;t feel right, try again and save “That&#39;s me” for what&#39;s true even on a good day.</div>`:""}
   <div class="card tint small">This is a starting point, not a label. Start with purpose before wounding: read about your top three and ask which one reflects who you were made to be. People often find their type by noticing what drives them, not just what they do. It's okay to be unsure.</div>
   <h2>Your top three</h2>
   <div class="grid3">${last.order.slice(0,3).map(n=>`<a class="card link" href="#type/${n}" style="padding:16px"><span class="tnum" style="background:${hue(n)}">${n}</span><h3 style="margin-top:10px">${TYPES[n].name}</h3></a>`).join("")}</div>
   <h2>All nine scores</h2>
-  <div class="card">${last.order.map(n=>`<div class="typebar"><span class="lbl">${n} · ${TYPES[n].name.replace("The ","")}</span><div class="track"><div class="fill" style="width:${(last.avg[n]/max*100).toFixed(0)}%;background:${hue(n)}"></div></div></div>`).join("")}</div>
+  <div class="card">${last.order.map(n=>`<div class="typebar"><span class="lbl">${n} · ${TYPES[n].name.replace("The ","")}</span><div class="track"><div class="fill" style="width:${Math.max(6,((last.avg[n]-mn)/span*100)).toFixed(0)}%;background:${hue(n)}"></div></div></div>`).join("")}</div>
   ${DB.results.length>1?`<h2>Past results</h2><div class="card flat">${DB.results.slice(0,-1).reverse().map(r=>`<div class="list-row" style="padding:6px 0"><span class="grow">${fmtDate(r.date)}</span><b>Type ${r.top}w${r.wing}</b></div>`).join("")}</div>`:""}`;
 }
 
@@ -1424,13 +1452,14 @@ function bind(page,arg,arg2){
   if(page==="home"){
     plantTree();
     document.getElementById("tree").onclick=plantTree;
+    document.querySelectorAll("[data-focus]").forEach(a=>a.onclick=e=>{ e.preventDefault(); const el=document.getElementById(a.dataset.focus); if(el){ el.scrollIntoView({behavior:"smooth",block:"center"}); setTimeout(()=>el.focus(),400); } });
     const sw=document.getElementById("selfWords"), tg=document.getElementById("typeGuess");
     sw.oninput=()=>{DB.selfWords=sw.value;save();flash();};
     tg.onchange=()=>{DB.typeGuess=tg.value;save();flash();};
   }
   if(page==="discover"){
     const r=document.getElementById("restart");
-    if(r) r.onclick=()=>{DB.answers={};DB.qIdx=0;save();render();};
+    if(r) r.onclick=()=>{DB.answers={};DB.qIdx=0;DB.core=[];save();render();};
   }
   if(page==="quiz"){
     const answer = v => { const i=DB.qIdx||0; DB.answers[i]=v; save();
@@ -1441,6 +1470,14 @@ function bind(page,arg,arg2){
     document.getElementById("qSkip").onclick=()=>{ const i=DB.qIdx||0; if(i>=ITEMS.length-1) finishQuiz(); else { DB.qIdx=i+1; save(); render(); } };
     keyHandler=e=>{ if(e.key>="1"&&e.key<="5") answer(Number(e.key)); else if(e.key==="ArrowLeft") document.getElementById("qPrev").click(); else if(e.key==="ArrowRight") document.getElementById("qSkip").click(); };
     document.addEventListener("keydown",keyHandler);
+  }
+  if(page==="core"){
+    document.querySelectorAll("#corePick button").forEach(b=>b.onclick=()=>{
+      const t=Number(b.dataset.t); DB.core=DB.core||[]; const k=DB.core.indexOf(t);
+      if(k>=0) DB.core.splice(k,1); else if(DB.core.length<3) DB.core.push(t); else { toast("You've picked three. Tap one to remove it first."); return; }
+      save(); render(); });
+    document.getElementById("coreBack").onclick=()=>{ DB.qIdx=ITEMS.length-1; save(); go("quiz"); };
+    document.getElementById("coreDone").onclick=finalizeDiscover;
   }
   if(page==="tiebreak"){
     document.querySelectorAll(".scale button").forEach(b=>b.onclick=()=>{
