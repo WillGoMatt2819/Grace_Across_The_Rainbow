@@ -168,7 +168,7 @@ ul.clean{padding-left:1.15em;margin:.4em 0} ul.clean li{margin:.35em 0}
 .tree .glow{opacity:0;animation:glowin .3s ease forwards,pulse 2.4s ease-in-out infinite 2.6s}
 .tree .trace{stroke-dasharray:.02 .03;stroke-dashoffset:1;opacity:0;animation:draw 2.4s linear forwards,showTrace .01s forwards}
 @keyframes draw{to{stroke-dashoffset:0}}
-@keyframes show{to{opacity:1}}@keyframes showArc{to{opacity:.22}}@keyframes showTrace{to{opacity:.55}}
+@keyframes show{to{opacity:1}}@keyframes showArc{to{opacity:var(--o,.22)}}@keyframes showTrace{to{opacity:.55}}
 @keyframes pop{0%{opacity:0;transform:scale(0) rotate(-20deg)}100%{opacity:1;transform:scale(1) rotate(0)}}
 @keyframes sway{0%,100%{rotate:0deg}50%{rotate:4deg}}
 @keyframes glowin{to{opacity:1}}
@@ -176,7 +176,7 @@ ul.clean{padding-left:1.15em;margin:.4em 0} ul.clean li{margin:.35em 0}
 .tree-cap{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px 12px;margin-top:6px;font-size:.84rem;color:var(--muted);white-space:nowrap}
 .tree-cap .bar{width:110px;height:6px;border-radius:99px;background:var(--line-2);overflow:hidden}
 .tree-cap .bar i{display:block;height:100%;background:linear-gradient(90deg,#8DBB7E,#285E34);border-radius:99px;transition:width .6s}
-@media (prefers-reduced-motion:reduce){.tree .draw,.tree .arc,.tree .trace,.tree .lf,.tree .lf .v,.tree .glow{animation:none;stroke-dashoffset:0;opacity:1}.tree .arc{opacity:.22}}
+@media (prefers-reduced-motion:reduce){.tree .draw,.tree .arc,.tree .trace,.tree .lf,.tree .lf .v,.tree .glow{animation:none;stroke-dashoffset:0;opacity:1}.tree .arc{opacity:var(--o,.22)}.tree .blossom{animation:none;opacity:1}.sheep,.shepherd{transition:none!important;animation:none!important}}
 
 /* ---------- Veterans ---------- */
 .finder{display:grid;gap:8px;grid-template-columns:1fr} @media(min-width:620px){.finder{grid-template-columns:1fr 1fr}}
@@ -224,6 +224,71 @@ blockquote.scripture cite{font-style:normal;font-size:.85rem;color:var(--muted);
 .leafhow summary::-webkit-details-marker{display:none}
 .leafhow summary svg{transition:transform .2s} .leafhow[open] summary svg{transform:rotate(90deg)}
 .leafrow:hover .t,.leafrow:hover .grow{color:var(--leaf-ink)} .leafrow .chev{margin-left:4px}
+
+/* ---------- Tree: branches, new leaves, blossoms ---------- */
+.tree .lf.new{animation:popnew 1s cubic-bezier(.25,1.3,.5,1) forwards,sway 5s ease-in-out infinite;animation-delay:var(--s,3s),calc(var(--s,3s) + 1.1s);filter:drop-shadow(0 0 3px rgba(163,199,143,.9))}
+@keyframes popnew{0%{opacity:0;transform:scale(0) rotate(-35deg)}60%{opacity:1;transform:scale(1.15) rotate(6deg)}100%{opacity:1;transform:scale(1) rotate(0)}}
+.tree .limb{transition:stroke .2s} .tree .limb.lit{stroke:#5E9A5A}
+.tree .branch-hit{cursor:pointer;outline:none} .tree .branch-hit:focus-visible path{stroke:rgba(156,194,151,.55)}
+.tree .blossom{opacity:0;animation:show .8s ease forwards;animation-delay:3.4s}
+.branches{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;max-width:420px;margin:2px auto 6px}
+.branches a{display:inline-flex;align-items:center;justify-content:center;gap:4px;min-height:42px;padding:6px 4px;white-space:nowrap;border:1px solid var(--line);border-radius:999px;background:var(--surface);text-decoration:none;color:var(--ink-2);font-size:.82rem;font-weight:600}
+.branches a svg{flex:none}
+.branches a:hover,.branches a:focus-visible{border-color:var(--sage);color:var(--leaf-ink);background:var(--mist-2)}
+/* ---------- The little sheep ---------- */
+.sheep-scene{position:absolute;inset:0;pointer-events:none}
+.sheep{pointer-events:auto;position:absolute;bottom:0;width:52px;height:48px;padding:0;border:0;background:transparent;border-radius:14px;cursor:pointer;display:grid;place-items:center;transition:left 1.2s ease}
+.sheep.edge{left:calc(100% - 56px);animation:sheepIn 1.4s ease 3.6s both}
+.sheep.resting{left:53%}
+.sheep.resting .legs{display:none}
+.sheep.resting svg{transform:translateY(5px)}
+.sheep:focus-visible{outline:3px solid var(--sage);outline-offset:2px}
+@keyframes sheepIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.shepherd{position:absolute;bottom:0;left:-14%;pointer-events:none;transition:left 1.5s ease-in-out,transform .4s ease}
+.shepherd.walk{left:calc(100% - 104px)} .shepherd.sit{transform:translateY(8px) scale(.9)}
+.note-dlg{border:none;border-radius:20px;padding:0 22px;width:calc(100% - 24px);max-width:560px;max-height:88vh;overflow:auto;background:var(--surface);color:var(--ink);box-shadow:0 20px 60px rgba(31,42,35,.25)}
+.note-dlg::backdrop{background:rgba(31,42,35,.4)}
+.note-head{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--surface);padding:16px 0 8px}
+.note-head .eyebrow{display:flex;align-items:center;gap:6px}
+.note-x{margin-left:auto}
+.note-dlg p{font-family:var(--serif);font-size:1.06rem;line-height:1.75;margin:.4em 0 .9em}
+.note-dlg .note-open{font-size:1.2rem;font-weight:600;color:var(--leaf-ink)}
+.note-dlg .note-em{text-align:center;font-size:1.25rem;font-weight:700;color:var(--leaf-ink);letter-spacing:.02em;margin:1.1em 0}
+.note-dlg .note-ref{font-family:var(--sans);font-size:.85rem;color:var(--muted);font-weight:600;margin-top:-.6em}
+.note-dlg .note-close strong{color:var(--leaf-ink)}
+.note-dlg textarea{min-height:120px}
+.note-actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end;background:var(--surface);padding:12px 0 18px;border-top:1px solid var(--line-2);margin-top:8px}
+/* ---------- Journal additions ---------- */
+.qn{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--mist);color:var(--leaf-ink);font-size:.8rem;margin-right:6px}
+.asknext{display:flex;gap:12px;align-items:flex-start;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:16px 0;cursor:pointer}
+.asknext input{width:22px;height:22px;margin-top:2px;accent-color:var(--leaf);flex:none}
+.followups{margin-top:14px} .followups .fu{padding:10px 0;border-top:1px solid var(--line-2)} .followups .fu:first-of-type{border-top:0}
+.card.orig .orig-row p{white-space:pre-wrap;margin:2px 0 12px}
+.linkbtn{background:none;border:0;padding:0;color:inherit;font:inherit;text-decoration:underline;cursor:pointer;font-weight:600}
+.preview-bar{background:#F5EDD6;color:#6A5214;font-size:.86rem;padding:9px 14px;text-align:center;position:relative;z-index:25}
+.preview-bar a{color:inherit;font-weight:600}
+/* ---------- One moment ---------- */
+.filters a{display:inline-flex;align-items:center;border:1px solid var(--line);background:var(--surface);padding:7px 14px;border-radius:999px;font-size:.88rem;font-weight:550;color:var(--ink-2);text-decoration:none;min-height:36px}
+.filters a.on{background:var(--leaf);border-color:var(--leaf);color:#fff}
+.moment-stick{position:sticky;top:67px;z-index:5;background:var(--bg);padding:6px 0 2px;margin-top:4px}
+@media (min-width:980px){.moment-stick{top:0}}
+.moment-stick .picker{margin:4px 0 8px}
+.persp{margin-top:14px} .persp p{margin:2px 0 0} .persp.ask p{font-size:1.06rem}
+/* ---------- Tour ---------- */
+.tour-shield{position:fixed;inset:0;z-index:40}
+.tour-bar{position:fixed;left:12px;right:12px;bottom:calc(78px + env(safe-area-inset-bottom));z-index:41;max-width:600px;margin:0 auto;background:var(--surface);border:1px solid var(--line);border-radius:18px;box-shadow:0 12px 34px rgba(31,42,35,.2);padding:14px 16px 10px}
+@media (min-width:980px){.tour-bar{bottom:24px;left:calc(270px + 24px)}}
+.tour-top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.tour-cap{font-family:var(--serif);font-size:1.06rem;line-height:1.5;margin:6px 0 10px;min-height:3em;color:var(--ink)}
+.tour-ctrl{display:flex;flex-wrap:wrap;gap:6px;justify-content:space-between;align-items:center;margin-top:8px}
+.tour-ctrl .btn{min-height:44px;padding:9px 14px}
+.tour-ctrl #tourNext{margin-left:auto}
+.tour-ctrl.final{display:block}
+.tour-choices{display:grid;gap:8px;margin-bottom:6px}
+.tour-row{display:flex;justify-content:space-between;align-items:center}
+.tour-hl{outline:3px solid var(--t5)!important;outline-offset:4px;border-radius:12px;box-shadow:0 0 0 9px rgba(63,138,107,.14)}
+body.touring main{padding-bottom:300px}
+@media (prefers-reduced-motion:reduce){.tree .lf.new{animation:none;opacity:1;filter:none}.tour-hl{transition:none}}
 @media print{.topbar,.bottomnav,.sidebar,.btn{display:none}}
 </style>
 </head>
@@ -243,7 +308,8 @@ const CONFIG = {
   BUILT_BY: "William Gendron",
   SHOW_CONTRIBUTIONS: true,              // set to false to hide the Contribute page
   VENMO_HANDLE: "Katherine-Meyer-95",
-  STORAGE_KEY: "gatr_v1"
+  STORAGE_KEY: "gatr_v1",
+  TOUR_NARRATION: []                      // optional: one audio file URL per tour step, in order, if Katherine records narration
 };
 
 /* =========================================================
@@ -266,7 +332,9 @@ const ICONS = {
   phone:'<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/>',
   layers:'<path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/>',
   spark:'<path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6"/>',
-  check:'<path d="m5 12 5 5L20 7"/>'
+  check:'<path d="m5 12 5 5L20 7"/>',
+  x:'<path d="M6 6l12 12M18 6 6 18"/>',
+  play:'<path d="M8 5.5v13l10.5-6.5z"/>'
 };
 const ic = (n,s=22,w=1.8) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[n]}</svg>`;
 function leaf(size, withEight){
@@ -280,11 +348,21 @@ const hue = n => `var(--t${n})`;
 /* =========================================================
    STORAGE (this device only)
    ========================================================= */
-const blank = () => ({onboarded:false, selfWords:"", typeGuess:"", answers:{}, qIdx:0, results:[], reflections:[], practices:[], plan:{}});
+var TOUR = {active:false};
+const PREVIEW = (()=>{ try{ const m=location.search.match(/[?&]preview=(\d+)/); return m?Number(m[1]):0; }catch(e){ return 0; } })();
+if(PREVIEW) CONFIG.STORAGE_KEY = "gatr_preview";
+const blank = () => ({onboarded:false, selfWords:"", typeGuess:"", answers:{}, qIdx:0, results:[], reflections:[], practices:[], plan:{}, awards:{}, skipped:{}, newLeaves:0, sheepSeen:false, lastPractice:"", mig4:false});
 let DB = load();
 if(DB.qv!==3){ DB.answers={}; DB.qIdx=0; DB.tie=null; DB.core=[]; DB.qv=3; save(); }
 function load(){ try{ const r=localStorage.getItem(CONFIG.STORAGE_KEY); return r?Object.assign(blank(),JSON.parse(r)):blank(); }catch(e){ return blank(); } }
-function save(){ try{ localStorage.setItem(CONFIG.STORAGE_KEY,JSON.stringify(DB)); }catch(e){} }
+function save(){
+  if(TOUR.active) return;                       // the tour never writes
+  try{
+    const st = JSON.parse(localStorage.getItem(CONFIG.STORAGE_KEY)||"null");
+    if(st && st.awards) DB.awards = Object.assign({}, st.awards, DB.awards||{});   // keep leaves earned in another tab
+    localStorage.setItem(CONFIG.STORAGE_KEY, JSON.stringify(DB));
+  }catch(e){}
+}
 const esc = s => String(s ?? "").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const fmtDate = t => new Date(t).toLocaleDateString(undefined,{month:"short",day:"numeric",year:"numeric"});
 const uid = () => Date.now().toString(36)+Math.random().toString(36).slice(2,6);
@@ -547,21 +625,22 @@ function imagebearer(){
    ========================================================= */
 const NAV = [["home","Home","home"],["discover","Discover","compass"],["reflect","Reflect","pen"],["learn","Learn","book"],["veterans","Veterans","shield"]];
 const SECONDARY = () => [["about","About "+CONFIG.OWNER_FIRST,"user"]].concat(CONFIG.SHOW_CONTRIBUTIONS?[["support","Contribute","heart"]]:[]).concat([["data","Your data","lock"]]);
-const PARENT = {core:"discover",ten:"learn",imagebearer:"learn",vet:"veterans",result:"discover",quiz:"discover",tiebreak:"discover",type:"learn",eight:"learn",pairs:"learn",books:"learn",entry:"reflect",about:"more",support:"more",data:"more"};
+const PARENT = {short:"reflect",note:"reflect",revisit:"reflect",moment:"learn",core:"discover",ten:"learn",imagebearer:"learn",vet:"veterans",result:"discover",quiz:"discover",tiebreak:"discover",type:"learn",eight:"learn",pairs:"learn",books:"learn",entry:"reflect",about:"more",support:"more",data:"more"};
 
 window.addEventListener("hashchange",()=>render());
 const go = h => { location.hash = h; };
-const route = () => (location.hash.replace(/^#\/?/,"") || "home").split("/");
+const route = () => (TOUR.active ? TOUR.route : (location.hash.replace(/^#\/?/,"") || "home")).split("/");
 
 function shell(active, content){
   const navActive = PARENT[active] || active;
   const nav = NAV.map(([k,l,i])=>`<a href="#${k}" class="${k===navActive?"on":""}" ${k===navActive?'aria-current="page"':""}>${ic(i)}<span>${l}</span></a>`).join("");
   const sec = SECONDARY().map(([k,l,i])=>`<a href="#${k}" class="${k===active?"on":""}">${ic(i)}<span>${esc(l)}</span></a>`).join("");
-  return `
+  const pv = PREVIEW ? `<div class="preview-bar" role="note">Preview with test data. Real progress is never touched. <button class="linkbtn" data-preview-reset>Reset preview</button> · <a href="${location.pathname}#home">Leave preview</a></div>` : "";
+  return `${pv}
   <div class="shell">
     <aside class="sidebar">
       <a class="brand" href="#home">${leaf(34)}<b>${esc(CONFIG.APP_NAME)}</b></a>
-      <nav aria-label="Main">${nav}<div class="sec">More</div>${sec}</nav>
+      <nav aria-label="Main">${nav}<div class="sec">More</div>${sec}<a href="#home" data-tour>${ic("play")}<span>Replay tour</span></a></nav>
       <div class="crisis-mini"><b>In crisis?</b> Call <a href="tel:988">988</a>. Veterans press 1. Emergency: <a href="tel:911">911</a>.</div>
     </aside>
     <div>
@@ -580,11 +659,12 @@ function footer(){
 
 const SCROLL = {}; let lastKey = null; const navStack = [];
 function render(opts={}){
-  const key = location.hash || "#home";
+  const key = TOUR.active ? "tour:"+TOUR.route : (location.hash || "#home");
   const samePage = key === lastKey;
   const keepY = window.scrollY;
   let target = 0;
-  if(samePage){ target = opts.top ? 0 : keepY; }
+  if(TOUR.active){ target = samePage && !opts.top ? keepY : 0; }
+  else if(samePage){ target = opts.top ? 0 : keepY; }
   else {
     if(lastKey!==null) SCROLL[lastKey] = keepY;
     const isBack = navStack.length>1 && navStack[navStack.length-2]===key;
@@ -593,7 +673,7 @@ function render(opts={}){
   lastKey = key;
   const [page,arg,arg2] = route();
   const root = document.getElementById("root");
-  const views = {core,ten,imagebearer,vet,home,discover,quiz,tiebreak,result,learn,type:typePage,eight,pairs,books,reflect,entry,veterans,about,support,data,more};
+  const views = {short,note:noteEntry,revisit,moment,core,ten,imagebearer,vet,home,discover,quiz,tiebreak,result,learn,type:typePage,eight,pairs,books,reflect,entry,veterans,about,support,data,more};
   const fn = views[page] || home;
   root.innerHTML = shell(page, fn(arg,arg2));
   if(samePage){ const m=document.getElementById("main"); if(m) m.classList.remove("fade"); }
@@ -604,68 +684,258 @@ function render(opts={}){
 
 
 /* =========================================================
-   GROWING TREE
+   GROWTH: leaves are earned three at a time, keyed by stable
+   activity IDs so nothing can be counted twice.
    ========================================================= */
-const TRUNK = "M160 252 C157 226 163 200 160 172 C157 146 161 122 160 98 C159 84 160 70 160 56";
-const BRANCHES = [
- ["M160 206 C140 196 118 186 96 172",.55,.9],["M160 196 C182 186 204 176 226 160",.65,.9],
- ["M118 186 C111 174 107 162 104 150",1.0,.6],["M204 176 C212 164 216 152 218 140",1.1,.6],
- ["M160 164 C139 150 121 132 104 112",.95,.9],["M160 156 C182 142 200 126 214 104",1.05,.9],
- ["M160 128 C150 112 141 94 132 74",1.3,.8],["M160 122 C171 106 181 88 190 70",1.4,.8]
-];
-const LEAF_SLOTS = [
- [96,172,-72,1.25],[226,160,72,1.3],[104,150,-25,1.45],[218,140,25,1.5],[112,186,-118,1.2],[206,176,118,1.25],
- [104,112,-48,1.6],[214,104,48,1.65],[118,130,-100,1.55],[200,124,100,1.6],[86,168,-96,1.35],[236,154,96,1.4],
- [132,74,-34,1.9],[190,70,34,1.95],[142,94,-92,1.8],[180,90,92,1.85],[96,120,-78,1.7],[222,112,78,1.75],
- [160,56,0,2.15],[148,64,-32,2.2],[172,64,32,2.2],[124,84,-64,2.0],[198,82,64,2.05],[160,78,0,2.3]
-];
-const GREENS = ["#285E34","#3A7A47","#5E9A5A","#7FAF6C","#A3C78F","#4E8A50","#93B95E"];
-function treeLeaves(){
-  const last = DB.results.length>0, answered = Object.keys(DB.answers).length;
-  const done = DB.reflections.filter(r=>r.status==="done").length;
-  const started = DB.reflections.length;
-  let n = 3 + Math.round(answered/ITEMS.length*4) + (last?3:0) + (DB.typeGuess?1:0) + (DB.selfWords.trim()?1:0) + Math.min(started,2) + done*2;
-  return Math.min(n, LEAF_SLOTS.length);
+const MAX_AWARDS = 32;                       // 3 + 32 x 3 = 99
+const dayKey = t => { const d=new Date(t); return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); };
+const awardCount = () => Object.keys(DB.awards||{}).length;
+const leafCount = () => Math.min(99, 3 + 3*Math.min(MAX_AWARDS, awardCount()));
+const hasWords = r => {
+  if(!r) return false;
+  const f = r.kind==="short" ? [r.q1,r.q2,r.q3] : r.kind==="intention" ? [r.text] : [r.answer,r.what,r.protect,r.next];
+  return f.some(v=>String(v||"").trim().length>0);
+};
+function award(id){
+  if(TOUR.active || !id) return false;
+  try{ const st=JSON.parse(localStorage.getItem(CONFIG.STORAGE_KEY)||"null"); if(st&&st.awards) DB.awards=Object.assign({},st.awards,DB.awards||{}); }catch(e){}
+  DB.awards = DB.awards||{};
+  if(DB.awards[id]) return false;
+  const before = awardCount();
+  DB.awards[id] = Date.now();
+  if(before < MAX_AWARDS) DB.newLeaves = Math.min(96,(DB.newLeaves||0)+3);
+  save(); return true;
+}
+const workedCount = () => { const s=new Set(Object.keys(DB.answers||{}).concat(Object.keys(DB.skipped||{}))); return s.size; };
+function checkAssess(){ const w=workedCount(); [27,54,81].forEach(t=>{ if(w>=t) award("assess:"+t); }); }
+function completePractice(skill){ DB.lastPractice=skill; save(); award("prac:"+skill+":"+dayKey(Date.now())); }
+window.addEventListener("storage", e=>{
+  if(e.key!==CONFIG.STORAGE_KEY || !e.newValue) return;
+  try{ const st=JSON.parse(e.newValue); DB.awards=Object.assign({},st.awards||{},DB.awards||{}); }catch(_){}
+});
+
+/* One-time conversion from the earlier 24-leaf tree. Runs once (mig4 flag). */
+function migrateLeaves(){
+  if(DB.mig4) return;
+  DB.awards = DB.awards||{};
+  const now = Date.now(), worked = Object.keys(DB.answers||{}).length, reached = (DB.results||[]).length>0;
+  [27,54,81].forEach(t=>{ if(worked>=t || reached) DB.awards["assess:"+t] = DB.awards["assess:"+t]||now; });
+  (DB.reflections||[]).forEach(r=>{ if(r.status==="done" && hasWords(r)) DB.awards["refl:"+r.id] = DB.awards["refl:"+r.id]||now; });
+  (DB.practices||[]).forEach(p=>{ const k="prac:"+p.skill+":"+dayKey(p.date); DB.awards[k]=DB.awards[k]||now; });
+  const started=(DB.reflections||[]).length, done=(DB.reflections||[]).filter(r=>r.status==="done").length;
+  const anyOld = worked || reached || started || DB.typeGuess || String(DB.selfWords||"").trim();
+  if(anyOld){
+    const old = Math.min(24, 3 + Math.round(Math.min(worked,ITEMS.length)/ITEMS.length*4) + (reached?3:0) + (DB.typeGuess?1:0) + (String(DB.selfWords||"").trim()?1:0) + Math.min(started,2) + done*2);
+    const target = Math.ceil(old/3)*3; let k=0;
+    while(3+3*Object.keys(DB.awards).length < target) DB.awards["legacy:"+(++k)] = now;
+  }
+  DB.mig4 = true; DB.newLeaves = 0; save();
+}
+function seedPreview(){
+  if(!PREVIEW || DB.previewSeeded) return;
+  const n = Math.max(0, Math.min(MAX_AWARDS, Math.round((Math.min(99,PREVIEW)-3)/3)));
+  DB.awards = {}; for(let k=1;k<=n;k++) DB.awards["preview:"+k] = Date.now();
+  DB.previewSeeded = true; DB.mig4 = true; DB.newLeaves = 0; save();
 }
 
-function leafRows(){
-  const answered=Object.keys(DB.answers).length, done=DB.reflections.filter(r=>r.status==="done").length;
-  const draft=DB.reflections.filter(r=>r.status==="draft").sort((a,b)=>b.updated-a.updated)[0];
-  return [
-    ["Answer the Discover statements","+4", answered>=ITEMS.length || DB.results.length>0, "#"+(answered>0&&answered<ITEMS.length?"quiz":"discover")],
-    ["Get your Discover result","+3", DB.results.length>0, DB.results.length?"#result":"#discover"],
-    ["Choose your type on Home","+1", !!DB.typeGuess, "focus:typeGuess"],
-    ["Describe yourself in your own words","+1", !!DB.selfWords.trim(), "focus:selfWords"],
-    ["Start a reflection (up to 2)","+1 each", DB.reflections.length>=2, "#reflect"],
-    ["Finish a reflection","+2 each", done>0, draft?"#entry/"+draft.id:"#reflect"]
-  ];
+/* ---------- The tree: three main branches, 99 leaf places ---------- */
+const TREE_TRUNK = "M160 274 C158 250 162 226 160 204 C159 194 160 186 160 180";
+const LIMBS = {
+  discover:{d:"M160 188 C142 172 120 154 98 134", label:"Discover"},
+  reflect:{d:"M160 182 C160 156 160 128 160 96", label:"Reflect"},
+  practice:{d:"M160 188 C178 172 200 154 222 134", label:"Practice"}
+};
+const TWIGS = [
+  ["M130 162 C114 158 98 158 82 164",1.15],["M98 134 C92 122 88 110 86 98",1.3],["M116 150 C110 136 108 124 108 110",1.25],["M98 134 C86 132 74 134 64 140",1.35],
+  ["M160 146 C146 134 136 122 130 108",1.2],["M160 138 C174 126 184 114 190 100",1.25],["M160 96 C156 86 158 76 160 66",1.4],["M160 118 C150 106 146 94 144 82",1.35],["M160 114 C170 102 174 90 176 78",1.4],
+  ["M190 162 C206 158 222 158 238 164",1.15],["M222 134 C228 122 232 110 234 98",1.3],["M204 150 C210 136 212 124 212 110",1.25],["M222 134 C234 132 246 134 256 140",1.35]
+];
+const LEAF_GREENS = ["#285E34","#3A7A47","#5E9A5A","#7FAF6C","#4E8A50","#93B95E","#A3C78F"];
+let _slots = null;
+function leafSlots(){
+  if(_slots) return _slots;
+  let seed = 3333; const rnd = () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+  const C = [[98,124,64,48],[160,90,62,52],[222,124,64,48]];      // left, center, right canopies
+  const inside = (x,y) => C.some(([cx,cy,rx,ry]) => ((x-cx)/rx)**2 + ((y-cy)/ry)**2 <= 1);
+  const pts = []; let tries = 0;
+  while(pts.length < 99 && tries < 60000){
+    tries++; const x = 38 + rnd()*244, y = 38 + rnd()*140;
+    if(!inside(x,y)) continue;
+    if(pts.some(p => (p.x-x)**2 + (p.y-y)**2 < 12.5*12.5)) continue;
+    pts.push({x,y});
+  }
+  const groups = [[],[],[]];
+  pts.forEach(p => { let bi=0, bd=1e9; C.forEach(([cx,cy],i) => { const d=(p.x-cx)**2+(p.y-cy)**2; if(d<bd){bd=d;bi=i;} }); p.g=bi; p.d=Math.sqrt(bd)+rnd()*14; groups[bi].push(p); });
+  groups.forEach(g => g.sort((a,b) => a.d-b.d));
+  const order = []; let gi = 0;
+  while(order.length < pts.length){ const g = groups[gi%3]; if(g.length) order.push(g.shift()); gi++; if(gi>600) break; }
+  _slots = order.map((p,i) => { const ang = Math.atan2(p.x-160, -(p.y-176))*180/Math.PI; return {x:+p.x.toFixed(1), y:+p.y.toFixed(1), a:Math.round(ang + (rnd()*36-18)), sc:+(0.84 + rnd()*0.22).toFixed(2), c:LEAF_GREENS[i % LEAF_GREENS.length]}; });
+  return _slots;
 }
-function treeSVG(){
-  const n = treeLeaves();
+function branchHref(name){
+  if(name==="discover"){ const w=workedCount(); return DB.results.length ? "#result" : (w>0 && w<ITEMS.length ? "#quiz" : "#discover"); }
+  if(name==="reflect") return "#reflect";
+  return DB.lastPractice && SKILLS[DB.lastPractice] ? "#vet/skill/"+DB.lastPractice : "#veterans";
+}
+function treeSVG(opts={}){
+  const n = leafCount(), slots = leafSlots();
+  const fresh = opts.replay ? 0 : Math.min(n-3, DB.newLeaves||0);
+  const oldN = n - fresh;
+  const blossoms = awardCount() > MAX_AWARDS ? Math.min(9, Math.ceil((awardCount()-MAX_AWARDS)/2)) : 0;
   const rainbow = ["--t1","--t2","--t3","--t4","--t5","--t6","--t7","--t8","--t9"].map((v,i)=>{
-    const r = 150 - i*7; return `<path class="arc" pathLength="1" d="M${160-r} 252 A${r} ${r} 0 0 1 ${160+r} 252" stroke="var(${v})" stroke-width="5" fill="none" stroke-linecap="round" style="--s:${2.3+i*.06}s"/>`; }).join("");
-  const branches = BRANCHES.map(([d,s,dur],i)=>`<path class="draw" pathLength="1" d="${d}" stroke="#4B3A2A" stroke-width="${i<2||i===4||i===5?4.2:3}" fill="none" stroke-linecap="round" style="--s:${s}s;--d:${dur}s"/>`).join("");
-  const leaves = LEAF_SLOTS.slice(0,n).map(([x,y,a,s],i)=>{
-    const c = GREENS[i % GREENS.length], sc = 0.85 + ((i*37)%30)/100;
-    return `<g transform="translate(${x} ${y}) rotate(${a}) scale(${sc})"><g class="lf" style="--s:${s}s"><path d="M0 0 C-7 -6 -7 -15 0 -22 C7 -15 7 -6 0 0Z" fill="${c}"/><path class="v" pathLength="1" d="M0 -1 L0 -19" stroke="#EAF2E5" stroke-width="1" stroke-linecap="round" opacity=".7"/></g></g>`;
-  }).join("");
-  return `<svg class="tree" viewBox="0 0 320 262" role="img" aria-label="A tree growing ${n} leaves">
+    const r = 152 - i*7, deep = n>=66 ? .34 : n>=33 ? .28 : .22;
+    return `<path class="arc" pathLength="1" d="M${160-r} 274 A${r} ${r} 0 0 1 ${160+r} 274" stroke="var(${v})" stroke-width="5" fill="none" stroke-linecap="round" style="--s:${2.2+i*.06}s;--o:${deep}"/>`; }).join("");
+  const limbs = Object.entries(LIMBS).map(([k,L],i)=>`<path class="draw limb" data-limb="${k}" pathLength="1" d="${L.d}" stroke="#4B3A2A" stroke-width="4.6" fill="none" stroke-linecap="round" style="--s:${.75+i*.08}s;--d:.9s"/>`).join("");
+  const twigs = TWIGS.map(([d,s])=>`<path class="draw" pathLength="1" d="${d}" stroke="#4B3A2A" stroke-width="2.6" fill="none" stroke-linecap="round" style="--s:${s}s;--d:.6s"/>`).join("");
+  const leafG = (p,i,cls,delay) => `<g transform="translate(${p.x} ${p.y}) rotate(${p.a}) scale(${p.sc})"><g class="lf ${cls}" style="--s:${delay}s"><path d="M0 0 C-7 -6 -7 -15 0 -22 C7 -15 7 -6 0 0Z" fill="${p.c}"/><path class="v" pathLength="1" d="M0 -1 L0 -19" stroke="#EAF2E5" stroke-width="1" stroke-linecap="round" opacity=".7"/></g></g>`;
+  const leaves = slots.slice(0,n).map((p,i)=> i<oldN ? leafG(p,i,"",(1.5 + i*0.012).toFixed(3)) : leafG(p,i,"new",(2.9 + Math.floor((i-oldN)/3)*0.55 + ((i-oldN)%3)*0.07).toFixed(2))).join("");
+  const bl = blossoms ? slots.filter((_,i)=>i%11===5).slice(0,blossoms).map(p=>`<g class="blossom" transform="translate(${p.x+4} ${p.y-6})">${[0,72,144,216,288].map(a=>`<ellipse rx="2.1" ry="3.2" cy="-2.6" transform="rotate(${a})" fill="#F7E4EC"/>`).join("")}<circle r="1.3" fill="#D9A441"/></g>`).join("") : "";
+  const hits = Object.entries(LIMBS).map(([k,L])=>`<a href="${branchHref(k)}" class="branch-hit" data-branch="${k}" aria-label="${L.label} branch: ${k==="discover"?"go to Discover":k==="reflect"?"go to your journal":"go to a guided practice"}"><path d="${L.d}" stroke="transparent" stroke-width="30" fill="none" stroke-linecap="round"/></a>`).join("");
+  return `<svg class="tree" viewBox="0 0 320 292" role="img" aria-label="Your tree has ${n} of 99 leaves">
     ${rainbow}
-    <ellipse cx="160" cy="253" rx="70" ry="5" fill="#285E34" opacity=".08"/>
-    <path class="draw" pathLength="1" d="M108 253 C130 251 190 251 212 253" stroke="#8DBB7E" stroke-width="2" fill="none" stroke-linecap="round" style="--s:0s;--d:.6s"/>
-    <path class="draw" pathLength="1" d="${TRUNK}" stroke="#4B3A2A" stroke-width="6" fill="none" stroke-linecap="round" style="--s:.1s;--d:1.6s"/>
-    ${branches}
-    <path class="trace" pathLength="1" d="${TRUNK}" stroke="#A3C78F" stroke-width="1.6" fill="none" stroke-linecap="round" transform="translate(9 0)"/>
-    ${leaves}
+    <ellipse cx="160" cy="275" rx="72" ry="5" fill="#285E34" opacity=".08"/>
+    <path class="draw" pathLength="1" d="M106 275 C130 273 190 273 214 275" stroke="#8DBB7E" stroke-width="2" fill="none" stroke-linecap="round" style="--s:0s;--d:.6s"/>
+    <path class="draw" pathLength="1" d="${TREE_TRUNK}" stroke="#4B3A2A" stroke-width="7" fill="none" stroke-linecap="round" style="--s:.1s;--d:1s"/>
+    ${limbs}${twigs}
+    <path class="trace" pathLength="1" d="${TREE_TRUNK} C160 156 160 128 160 96" stroke="#A3C78F" stroke-width="1.6" fill="none" stroke-linecap="round" transform="translate(10 0)"/>
+    ${leaves}${bl}
     <circle class="glow" r="4.5" fill="#B9DCA6" stroke="#285E34" stroke-width="1.2">
-      <animateMotion id="growDot" dur="2.4s" begin="indefinite" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines=".45 .05 .25 1" path="${TRUNK}"/>
+      <animateMotion id="growDot" dur="2.2s" begin="indefinite" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines=".45 .05 .25 1" path="${TREE_TRUNK} C160 156 160 128 160 96"/>
     </circle>
+    ${hits}
   </svg>`;
 }
-function plantTree(){
+
+/* ---------- The little sheep (appears only at 99, only on Home) ---------- */
+const SHEEP_SVG = `<svg viewBox="-47 -29 86 67" width="50" height="40" aria-hidden="true" focusable="false">
+  <g fill="#FFFDF8" stroke="#D8D0C2" stroke-width="1"><circle cx="6" cy="8" r="19"/><circle cx="22" cy="2" r="12"/><circle cx="14" cy="-12" r="12"/><circle cx="-2" cy="-12" r="12"/><circle cx="24" cy="16" r="11"/><circle cx="-8" cy="18" r="11"/></g>
+  <g class="legs"><rect x="-6" y="24" width="7" height="12" rx="3.5" fill="#6B5545"/><rect x="14" y="24" width="7" height="12" rx="3.5" fill="#6B5545"/></g>
+  <g transform="rotate(-12 -20 0)">
+    <ellipse cx="-34" cy="-8" rx="7" ry="4" fill="#E9CDB6" transform="rotate(-35 -34 -8)"/><ellipse cx="-6" cy="-10" rx="7" ry="4" fill="#E9CDB6" transform="rotate(35 -6 -10)"/>
+    <ellipse cx="-20" cy="2" rx="15" ry="14" fill="#F3E3D3"/>
+    <g fill="#FFFDF8" stroke="#D8D0C2" stroke-width="1"><circle cx="-25" cy="-11" r="5"/><circle cx="-18" cy="-14" r="5.5"/><circle cx="-11" cy="-11" r="5"/></g>
+    <circle cx="-26" cy="2" r="3.4" fill="#3B2E25"/><circle cx="-14" cy="2" r="3.4" fill="#3B2E25"/>
+    <circle cx="-25" cy="1" r="1.2" fill="#FFF"/><circle cx="-13" cy="1" r="1.2" fill="#FFF"/>
+    <ellipse cx="-30" cy="9" rx="3" ry="1.9" fill="#F2AFAA" opacity=".75"/><ellipse cx="-10" cy="9" rx="3" ry="1.9" fill="#F2AFAA" opacity=".75"/>
+    <path d="M-22 10 q2 2.4 4 0" fill="none" stroke="#8C6B57" stroke-width="1.2" stroke-linecap="round"/>
+  </g>
+  <g transform="translate(20 -18) rotate(40)"><path d="M0 0 C-5 -4 -5 -11 0 -16 C5 -11 5 -4 0 0Z" fill="#3A7A47"/><path d="M0 -1 L0 -14" stroke="#EAF2E5" stroke-width="1"/></g>
+</svg>`;
+const SHEPHERD_SVG = `<svg viewBox="0 0 40 64" width="34" height="54" aria-hidden="true" focusable="false"><path d="M31 5 C37 5 38 13 33 15 L31 62" stroke="#6B5236" stroke-width="2.2" fill="none" stroke-linecap="round"/><circle cx="18" cy="13" r="6" fill="#C9A27E"/><path d="M11.5 11 C13 3.5 23 3.5 24.5 11 C21 8.6 15 8.6 11.5 11Z" fill="#8C7A5B"/><path d="M9 62 L12 23 C14 19 22 19 24 23 L28 62Z" fill="#7C9A6E"/><path d="M12 31 L26 31" stroke="#5E7A52" stroke-width="2"/></svg>`;
+const NOTE = {
+  title:"Three leaves at a time",
+  blocks:[
+    ["opening","Congratulations. You grew all 99 leaves on your tree."],
+    ["p","Three at a time, you kept showing up. You gave yourself room to wonder why you react the way you do. You practiced pausing long enough to choose what you might do next. I hope you take a moment to look at that tree and feel proud of the time you gave yourself."],
+    ["p","And since you noticed the little sheep, I have one more thing I want to share with you."],
+    ["p","Have you ever found a leaf on your sleeve hours after you’ve been sitting under a tree? I love the thought that a little of what grew here might go with you, too."],
+    ["retell","Jesus told a story about a shepherd who had a hundred sheep. With ninety-nine together, he noticed one was missing. He went looking, and when he found it, he carried it home on his shoulders, rejoicing. I think about how well he must have known his flock to look at ninety-nine sheep and know who was missing.","Luke 15:4–6"],
+    ["excerpt","Jesus also said, “Therefore go and make disciples of all nations.”","Matthew 28:19, NIV"],
+    ["p","When I hear therefore go, I think about how close the first step can be. Maybe someone came to mind while you were reading this. A friend who’s been quieter lately. Someone who always checks on everybody else. You’ve practiced paying attention to what happens inside you. Now you can bring some of that same gentle attention to them."],
+    ["em","Notice. Ask. Listen."],
+    ["p","Take a breath. Notice what you’ve actually seen, and leave room for what you don’t know. You might say, “I missed you at the table today. Would you like some company?” If they talk, give them time. If you feel yourself reaching for an answer, you can ask, “Would it help to think this through together, or would you like me to stay and listen?” Let them tell you what care would feel like today."],
+    ["p","And if you’re the one who could use some company, this invitation belongs to you, too. “Could you sit with me a while?” is a brave way to begin."],
+    ["closing","Your tree will be here when you come back.","What’s one small kindness you’d like to carry with you?"]
+  ]
+};
+const HOLD_PROMPT = "What is one thing I could offer, and how could I ask if it would help?";
+function noteHTML(){
+  return `<div class="note-head"><div class="eyebrow" style="margin:0">${leaf(18)} A note under the tree</div><button class="iconbtn note-x" data-noteclose aria-label="Close note">${ic("x",18)}</button></div>
+  <h2 id="noteTitle" style="margin:.2em 0 .6em">${NOTE.title}</h2>
+  ${NOTE.blocks.map(([k,a,b])=> k==="opening" ? `<p class="note-open">${esc(a)}</p>`
+    : k==="em" ? `<p class="note-em">${esc(a)}</p>`
+    : k==="retell" ? `<p>${esc(a)}</p><p class="note-ref">${esc(b)}</p>`
+    : k==="excerpt" ? `<blockquote class="scripture" style="margin:14px 0"><p>${esc(a)}</p><cite>${esc(b)}</cite></blockquote>`
+    : k==="closing" ? `<p class="note-close">${esc(a)} <strong>${esc(b)}</strong></p>`
+    : `<p>${esc(a)}</p>`).join("")}
+  <div class="note-actions"><button class="btn secondary" data-hold>Hold someone in mind</button><button class="btn" data-sit>Sit by my tree</button></div>`;
+}
+function holdHTML(){
+  return `<div class="note-head"><div class="eyebrow" style="margin:0">${leaf(18)} Just for you</div><button class="iconbtn note-x" data-noteclose aria-label="Close">${ic("x",18)}</button></div>
+  <h2 id="noteTitle" style="margin:.2em 0 .4em">Hold someone in mind</h2>
+  <label class="q" for="holdText" style="margin-top:6px">${esc(HOLD_PROMPT)}</label>
+  <textarea id="holdText" placeholder="A few words is plenty. No names needed."></textarea>
+  <p class="xs muted" style="margin:8px 0 0">This stays private on this device. Saving doesn't contact anyone or commit you to anything.</p>
+  <div class="note-actions"><button class="btn secondary" data-sit>Back to my tree</button><button class="btn" data-holdsave>Save to my journal</button></div>`;
+}
+function heldHTML(){
+  return `<div class="note-head"><div class="eyebrow" style="margin:0">${leaf(18)} Saved</div><button class="iconbtn note-x" data-noteclose aria-label="Close">${ic("x",18)}</button></div>
+  <h2 id="noteTitle" style="margin:.2em 0 .4em">Kept in your journal</h2>
+  <p>You can find it again in your journal under “Holding someone in mind.”</p>
+  <div class="note-actions"><a class="btn secondary" href="#reflect" data-noteclose>Open my journal</a><button class="btn" data-sit>Sit by my tree</button></div>`;
+}
+function ensureNoteDialog(){
+  let d = document.getElementById("sheepNote");
+  if(!d){ d = document.createElement("dialog"); d.id="sheepNote"; d.className="note-dlg"; d.setAttribute("aria-labelledby","noteTitle"); document.body.appendChild(d);
+    d.addEventListener("close", afterNoteClose);
+    d.addEventListener("click", e=>{
+      const t = e.target.closest("[data-noteclose],[data-sit],[data-hold],[data-holdsave]"); if(!t) return;
+      if(t.hasAttribute("data-hold")){ d.innerHTML = holdHTML(); setTimeout(()=>{ const x=document.getElementById("holdText"); if(x) x.focus(); },60); return; }
+      if(t.hasAttribute("data-holdsave")){
+        const txt = (document.getElementById("holdText")||{}).value||"";
+        if(txt.trim()){ const now=Date.now(); DB.reflections.push({id:uid(), kind:"intention", prompt:"hold", title:"Holding someone in mind", text:txt.trim(), status:"done", created:now, updated:now}); save(); d.innerHTML = heldHTML(); }
+        else { d.dataset.sit="1"; d.close(); }
+        return;
+      }
+      if(t.hasAttribute("data-sit")) d.dataset.sit="1";
+      d.close();
+    });
+  }
+  return d;
+}
+function openNote(){
+  const d = ensureNoteDialog(); d.innerHTML = noteHTML(); d.dataset.sit="";
+  if(typeof d.showModal==="function"){ try{ d.showModal(); }catch(e){ d.setAttribute("open",""); } } else d.setAttribute("open","");
+  d.scrollTop = 0;
+}
+function afterNoteClose(){
+  DB.sheepSeen = true; save();
+  const sc = document.querySelector(".sheep-scene"); if(sc) sc.querySelector(".shepherd")?.remove();
+  const sh = document.getElementById("sheepBtn"); if(sh){ sh.classList.add("resting"); sh.classList.remove("edge"); }
+  const d = document.getElementById("sheepNote");
+  if(d && d.dataset.sit==="1"){ const w=document.getElementById("tree"); if(w) w.scrollIntoView({block:"center", behavior: reduceMotion()?"auto":"smooth"}); }
+  if(sh) setTimeout(()=>sh.focus({preventScroll:true}),50);
+}
+const reduceMotion = () => window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+function sheepHTML(){
+  if(leafCount() < 99 || TOUR.active) return "";
+  return `<div class="sheep-scene"><button id="sheepBtn" class="sheep ${DB.sheepSeen?"resting":"edge"}" aria-label="A little sheep is resting by your tree. Open a note.">${SHEEP_SVG}</button></div>`;
+}
+function bindSheep(){
+  const b = document.getElementById("sheepBtn"); if(!b) return;
+  b.onclick = e => {
+    e.stopPropagation();
+    if(DB.sheepSeen || reduceMotion()){ openNote(); return; }
+    const scene = b.parentElement; if(scene.querySelector(".shepherd")) return;
+    const s = document.createElement("div"); s.className="shepherd"; s.innerHTML=SHEPHERD_SVG; scene.appendChild(s);
+    requestAnimationFrame(()=>{ s.classList.add("walk"); });
+    setTimeout(()=>s.classList.add("sit"),1500);
+    setTimeout(openNote,1900);
+  };
+}
+function plantTree(opts={}){
   const w=document.getElementById("tree"); if(!w) return;
-  w.innerHTML = treeSVG();
+  w.innerHTML = treeSVG(opts) + sheepHTML();
   const m = w.querySelector("#growDot"); if(m && m.beginElement) try{ m.beginElement(); }catch(e){}
+  bindSheep();
+  w.querySelectorAll(".branch-hit").forEach(a=>{
+    const k=a.dataset.branch, on=v=>{ const p=w.querySelector(`[data-limb="${k}"]`); if(p) p.classList.toggle("lit",v); };
+    a.addEventListener("focus",()=>on(true)); a.addEventListener("blur",()=>on(false));
+    a.addEventListener("mouseenter",()=>on(true)); a.addEventListener("mouseleave",()=>on(false));
+  });
+  if(!opts.replay && DB.newLeaves){ DB.newLeaves = 0; save(); }
+}
+function leafRows(){
+  const aw = DB.awards||{};
+  const assessDone = [27,54,81].filter(t=>aw["assess:"+t]).length;
+  const typesDone = Object.keys(TYPES).filter(n=>aw["type:"+n]).length;
+  return [
+    ["Work through the Discover statements","+3 at 27, 54, and 81", `${assessDone} of 3`, assessDone===3, branchHref("discover")],
+    ["Explore each of the nine types","+3 the first time you open each one", `${typesDone} of 9`, typesDone===9, "#learn"],
+    ["Finish a reflection","+3 for each one you finish", "", false, "#reflect"],
+    ["Complete a guided practice","+3, once per practice each day", "", false, DB.lastPractice&&SKILLS[DB.lastPractice] ? "#vet/skill/"+DB.lastPractice : "#vet/skills"],
+    ["Revisit an earlier reflection","+3 when you add a new thought to it", "", false, "#reflect"]
+  ];
 }
 
 /* =========================================================
@@ -683,30 +953,34 @@ function home(){
      <div class="grow"><div class="t">${title}</div><div class="m">${sub}</div></div><span class="chev">${ic("chev",18)}</span></div></a>`;
   return `
   <section class="hero">
-    <div class="tree-wrap" id="tree" title="Tap to watch it grow"></div>
-    <div class="tree-cap"><span>Growing into your purpose</span><span class="bar"><i style="width:${treeLeaves()/LEAF_SLOTS.length*100}%"></i></span><span>${treeLeaves()} of ${LEAF_SLOTS.length} leaves</span></div>
-    <p class="small muted" style="margin:6px 0 0">Your tree gains leaves as you discover, reflect, and grow.</p>
+    <div class="tree-wrap" id="tree" title="Tap the tree to watch it grow"></div>
+    <nav class="branches" aria-label="Tree branches and tour">${Object.entries(LIMBS).map(([k,L])=>`<a href="${branchHref(k)}" data-branchchip="${k}">${leaf(14)} ${L.label}</a>`).join("")}<a href="#home" data-tour>${ic("play",13)} Tour</a></nav>
+    <div class="tree-cap"><span>Growing into your purpose</span><span class="bar"><i style="width:${leafCount()/99*100}%"></i></span><span>${leafCount()} of 99 leaves</span></div>
+    <p class="small muted" style="margin:6px 0 0">Your tree gains leaves as you discover, reflect, and practice.</p>
     <details class="leafhow">
       <summary>How leaves grow ${ic("chev",14)}</summary>
       <div class="card flat" style="text-align:left;margin:10px 0 0;padding:6px 18px">
-        ${leafRows().map(([t,n,done,href],i)=>`<a ${href.startsWith("focus:")?`href="#home" data-focus="${href.slice(6)}"`:`href="${href}"`} class="list-row leafrow" style="padding:10px 0;text-decoration:none;color:inherit;${i?"border-top:1px solid var(--line-2)":""}"><span class="tnum" style="width:26px;height:26px;font-size:.8rem;background:${done?"var(--leaf)":"var(--line)"};color:${done?"#fff":"var(--ink-2)"}">${done?ic("check",13,2.6):""}</span><div class="grow small">${t}</div><span class="chip">${n}</span><span class="chev">${ic("chev",16)}</span></a>`).join("")}
-        <p class="xs muted" style="margin:10px 0 8px">Every tree starts with 3 leaves. Tap any step to go there, or tap the tree to watch it grow.</p>
+        ${leafRows().map(([t,rule,prog,done,href],i)=>`<a href="${href}" class="list-row leafrow" style="padding:11px 0;text-decoration:none;color:inherit;${i?"border-top:1px solid var(--line-2)":""}"><span class="tnum" style="width:26px;height:26px;font-size:.8rem;background:${done?"var(--leaf)":"var(--line)"};color:${done?"#fff":"var(--ink-2)"}">${done?ic("check",13,2.6):leaf(14)}</span><div class="grow"><div class="small" style="font-weight:600">${t}</div><div class="xs muted">${rule}</div></div>${prog?`<span class="chip">${prog}</span>`:""}<span class="chev">${ic("chev",16)}</span></a>`).join("")}
+        <p class="xs muted" style="margin:10px 0 4px">Every tree starts with 3 leaves, and leaves always grow three at a time. Tap any step to go there.</p>
+        <p class="xs muted" style="margin:0 0 8px">Your tree celebrates time you give yourself here. It doesn't measure anyone's worth, faith, or readiness.</p>
       </div>
     </details>
     <h1 style="margin-top:18px">You're welcome here as you are.</h1>
     <p class="lead">Take what helps and grow at your own pace.</p>
     <p class="muted" style="max-width:36ch;margin:10px auto 0">Every person bears a glimpse of the image of God. Not defined by wounding, but propelled by purpose.</p>
   </section>
+  ${(()=>{ const rv=revisitDue(); return rv?`<div class="card tint" id="revisitInvite" style="margin-top:22px"><div class="list-row">${leaf(28)}<div class="grow"><div class="t">A reflection is waiting for you</div><div class="m">You asked to come back to one. Would you like to look at it again?</div></div></div>
+    <div class="actions" style="margin-top:12px"><a class="btn" href="#revisit/${rv.id}">Open it</a><button class="btn text" data-rvlater>Not now</button><button class="btn text" data-rvstop="${rv.id}" style="color:var(--muted)">Don't ask again</button></div></div>`:""; })()}
   <a class="card link feature" href="#imagebearer" style="margin-top:22px">
     <div class="list-row">${leaf(36,true)}<div class="grow"><div class="eyebrow" style="margin:0">From ${esc(CONFIG.OWNER_FIRST)}</div><div class="t" style="font-family:var(--serif);font-size:1.12rem">Image Bearer Ramblings</div><div class="m">“I manifest the purpose and care for the wound.”</div></div><span class="chev">${ic("chev",18)}</span></div></a>
 
-  ${drafts.length?`<a class="card link tint" href="#entry/${drafts[0].id}">
-     <div class="list-row">${leaf(30)}<div class="grow"><div class="t">Pick up where you left off</div><div class="m">${esc(drafts[0].title)} · step ${Math.min((drafts[0].stepIdx||0)+1,STEPS.length)} of ${STEPS.length}</div></div><span class="chev">${ic("chev",18)}</span></div></a>`:""}
+  ${drafts.length?`<a class="card link tint" href="${entryHref(drafts[0])}">
+     <div class="list-row">${leaf(30)}<div class="grow"><div class="t">Pick up where you left off</div><div class="m">${esc(drafts[0].title)}${drafts[0].kind?"":` · step ${Math.min((drafts[0].stepIdx||0)+1,STEPS.length)} of ${STEPS.length}`}</div></div><span class="chev">${ic("chev",18)}</span></div></a>`:""}
 
   <h2>Your path</h2>
   ${pathRow(step1,1,"Discover your pattern", last?`Your last result: Type ${last.top} with a ${last.wing} wing`:"About 12 minutes, one statement at a time","discover")}
   ${pathRow(step2,2,"Learn what drives it", DB.typeGuess?`Exploring Type ${DB.typeGuess}: ${TYPES[DB.typeGuess].name}`:"Read about the nine types","learn")}
-  ${pathRow(step3,3,"Reflect on a real moment", done?`${done} reflection${done>1?"s":""} completed`:"Six guided prompts to start with","reflect")}
+  ${pathRow(step3,3,"Reflect on a real moment", done?`${done} reflection${done>1?"s":""} completed`:"Guided prompts to start with, or three quick questions","reflect")}
 
   <h2>Today's reflection</h2>
   <div class="card">
@@ -887,6 +1161,7 @@ function learn(){
   <p class="quote">“I manifest the purpose and care for the wound.” <span class="small muted" style="font-style:normal">${esc(CONFIG.OWNER_FIRST)}</span></p>
   <div class="grid2" style="margin-top:20px">
     <a class="card link" href="#eight"><span class="ico-badge">${ic("spark")}</span><h3>The Eight with a Seven wing</h3><p class="small muted" style="margin:0">Righteous protection, fierce or nurturing, with the energy to try something new.</p><span class="go">Read ${ic("arrow",16)}</span></a>
+    <a class="card link" href="#moment/0"><span class="ico-badge">${ic("layers")}</span><h3>One moment, nine perspectives</h3><p class="small muted" style="margin:0">Get curious about how an everyday moment might look from someone else's side.</p><span class="go">Explore ${ic("arrow",16)}</span></a>
     <a class="card link" href="#pairs"><span class="ico-badge">${ic("users")}</span><h3>Pairings</h3><p class="small muted" style="margin:0">Seeing the image of God in the people closest to you.</p><span class="go">Explore ${ic("arrow",16)}</span></a>
   </div>
   <a class="card link" href="#books" style="margin-top:20px"><div class="list-row"><span class="ico-badge" style="margin:0">${ic("book")}</span><div class="grow"><div class="t">Further reading</div><div class="m">Books for going deeper on the Enneagram</div></div><span class="chev">${ic("chev",18)}</span></div></a>`;
@@ -1000,13 +1275,14 @@ function reflect(){
   <div class="eyebrow">Reflect</div>
   <h1>Work through a real moment</h1>
   <p class="lead">Remember what happened, notice what you were trying to protect, and decide what you want to do next. Skip anything you don't want to answer.</p>
+  <a class="card link feature" href="#reflect" data-short style="margin-top:18px"><div class="list-row"><span class="ico-badge" style="margin:0">${ic("pen")}</span><div class="grow"><div class="eyebrow" style="margin:0">About a minute</div><div class="t" style="font-family:var(--serif);font-size:1.12rem">Three questions from ${esc(CONFIG.OWNER_FIRST)}</div><div class="m">What happened? What mattered to you? What would you like to do next?</div></div><span class="chev">${ic("chev",18)}</span></div></a>
   <h2>Choose a prompt</h2>
   <div class="grid2">${PROMPTS.map(p=>`<button class="card link" data-new="${p.id}" style="text-align:left;width:100%;font:inherit"><h3>${p.title}</h3><p class="small muted" style="margin:0">${esc(p.q)}</p><span class="go">Start ${ic("arrow",16)}</span></button>`).join("")}</div>
   <h2>Your journal</h2>
   <div class="filters" id="jf">${[["all","All"],["draft","Unfinished"],["done","Finished"]].map(([k,l])=>`<button data-f="${k}" class="${jFilter===k?"on":""}">${l}</button>`).join("")}</div>
-  ${list.length?`<div class="card flat" style="padding:4px 18px">${list.map((r,i)=>`<a href="#entry/${r.id}" class="list-row" style="padding:14px 0;text-decoration:none;color:inherit;${i?"border-top:1px solid var(--line-2)":""}">
+  ${list.length?`<div class="card flat" id="journalList" style="padding:4px 18px">${list.map((r,i)=>`<a href="${entryHref(r)}" class="list-row" style="padding:14px 0;text-decoration:none;color:inherit;${i?"border-top:1px solid var(--line-2)":""}">
       ${r.status==="draft"?leaf(26):`<span class="tnum" style="background:var(--mist);color:var(--leaf);width:26px;height:26px">${ic("check",14,2.6)}</span>`}
-      <div class="grow"><div class="t">${esc(r.title)}</div><div class="m">${r.status==="draft"?"Unfinished · ":""}${fmtDate(r.updated)}</div></div><span class="chev">${ic("chev",18)}</span></a>`).join("")}</div>`
+      <div class="grow"><div class="t">${esc(r.title)}</div><div class="m">${r.status==="draft"?"Unfinished · ":""}${entryTag(r)?entryTag(r)+" · ":""}${fmtDate(r.updated)}${(r.followups||[]).length?` · ${r.followups.length} follow-up${r.followups.length>1?"s":""}`:""}</div></div><span class="chev">${ic("chev",18)}</span></a>`).join("")}</div>`
    :`<div class="card flat center muted" style="padding:28px">${leaf(34)}<p style="margin:10px 0 0">${jFilter==="all"?"Nothing here yet. Start a prompt and it will show up here.":"Nothing in this view."}</p></div>`}`;
 }
 const findPrompt = id => PROMPTS.concat(VET_PROMPTS).find(p=>p.id===id);
@@ -1024,6 +1300,10 @@ function entry(id){
   } else if(S.k==="review"){
     field = STEPS.slice(0,-1).map((s,j)=>`<div class="card flat" style="padding:16px 18px"><div class="list-row"><div class="grow"><div class="eyebrow" style="margin:0">${s.label}</div></div><button class="btn text" data-jump="${j}" style="padding:4px 6px;min-height:0">Edit</button></div>
       <p style="margin:4px 0 0;white-space:pre-wrap">${r[s.k]?esc(r[s.k]):`<span class="muted">Skipped</span>`}</p></div>`).join("")
+      + followupsHTML(r)
+      + (!hasWords(r)?`<p class="xs muted">Every answer here is optional. If you'd like this reflection to grow your tree, add a few words to any answer above.</p>`:"")
+      + askNextHTML(r)
+      + (r.status==="done"?`<div class="actions"><a class="btn secondary" href="#revisit/${r.id}">Revisit this reflection</a></div>`:"")
       + (r.prompt==="grace"?`<div class="card tint small"><p class="quote" style="margin:0 0 6px">“My grace is sufficient for you, for my power is made perfect in weakness.”</p>2 Corinthians 12:9 (WEB). Shared from ${esc(CONFIG.OWNER_FIRST)}'s faith. Bring your own beliefs and words to this.</div>`:"");
   } else {
     field = `<textarea id="fld" placeholder="Write as much or as little as you want.">${esc(r[S.k])}</textarea><div class="saved" id="saved"></div>`;
@@ -1360,14 +1640,14 @@ function bindVet(sub,id){
         if(ph===0){ lbl.textContent="Breathe in"; inner.style.transition="transform 4s ease-in-out"; inner.style.transform="scale(1)"; }
         if(ph===4){ lbl.textContent="Breathe out"; inner.style.transition="transform 6s ease-in-out"; inner.style.transform="scale(.35)"; }
         if(ph===9){ cycles++; subl.textContent=`${cycles} of 12 breaths`; }
-        t++; if(cycles>=12){ clearInterval(breathTimer); breathTimer=null; go.textContent="Again"; lbl.textContent="Nice work"; subl.textContent="Notice how your body feels now."; } };
+        t++; if(cycles>=12){ clearInterval(breathTimer); breathTimer=null; go.textContent="Again"; lbl.textContent="Nice work"; subl.textContent="Notice how your body feels now."; completePractice(id); } };
       tick(); breathTimer=setInterval(tick,1000);
     };
   }
   if(s.practice==="grounding"){
     const steps=[[5,"things you can see"],[4,"things you can feel"],[3,"things you can hear"],[2,"things you can smell"],[1,"thing you can taste, or one thing you're grateful for"]];
     let i=0; const box=document.getElementById("ground");
-    const draw=()=>{ if(i>=steps.length){ box.innerHTML=`<div class="center">${leaf(40)}<h3 style="margin-top:10px">You're here. You're present.</h3><p class="muted">Take one more slow breath before you move on.</p><button class="btn secondary" id="gAgain">Do it again</button></div>`; document.getElementById("gAgain").onclick=()=>{i=0;draw();keepInView();}; return; }
+    const draw=()=>{ if(i>=steps.length){ completePractice(id); box.innerHTML=`<div class="center">${leaf(40)}<h3 style="margin-top:10px">You're here. You're present.</h3><p class="muted">Take one more slow breath before you move on.</p><button class="btn secondary" id="gAgain">Do it again</button></div>`; document.getElementById("gAgain").onclick=()=>{i=0;draw();keepInView();}; return; }
       const [n,t]=steps[i];
       box.innerHTML=`<div class="dots">${steps.map((_,j)=>`<i class="${j===i?"on":""}"></i>`).join("")}</div><div class="center"><div class="tnum" style="background:var(--leaf);width:60px;height:60px;font-size:1.7rem">${n}</div><h3 style="margin-top:12px">Name ${n} ${t}</h3><p class="muted small">Say them out loud or type them here. Typing is optional.</p></div>
         <input type="text" placeholder="Optional" aria-label="Optional notes"><div class="actions" style="justify-content:center"><button class="btn" id="gNext">${i<steps.length-1?"Next":"Finish"} ${ic("arrow",18)}</button></div>`;
@@ -1387,7 +1667,7 @@ function bindVet(sub,id){
     document.getElementById("savePractice").onclick=e=>{
       const fields={}; tas.forEach(t=>fields[t.dataset.l]=t.value.trim());
       if(!Object.values(fields).some(Boolean)){ flash("Write something first"); return; }
-      DB.practices=DB.practices||[]; DB.practices.push({id:uid(), skill:id, title:e.target.dataset.title, fields, date:Date.now()}); save();
+      DB.practices=DB.practices||[]; DB.practices.push({id:uid(), skill:id, title:e.target.dataset.title, fields, date:Date.now()}); save(); completePractice(id);
       tas.forEach(t=>t.value=""); upd(); flash("Saved to your practice log");
     };
   }
@@ -1409,7 +1689,8 @@ function more(){
   <div class="card flat" style="padding:4px 18px">
     ${SECONDARY().map(([k,l,i],j)=>`<a href="#${k}" class="list-row" style="padding:15px 0;text-decoration:none;color:inherit;${j?"border-top:1px solid var(--line-2)":""}"><span class="ico-badge" style="margin:0;width:38px;height:38px">${ic(i,20)}</span><div class="grow t">${esc(l)}</div><span class="chev">${ic("chev",18)}</span></a>`).join("")}
   </div>
-  <a class="card link" href="#books"><div class="list-row"><span class="ico-badge" style="margin:0">${ic("book")}</span><div class="grow t">Further reading</div><span class="chev">${ic("chev",18)}</span></div></a>`;
+  <a class="card link" href="#books"><div class="list-row"><span class="ico-badge" style="margin:0">${ic("book")}</span><div class="grow t">Further reading</div><span class="chev">${ic("chev",18)}</span></div></a>
+  <a class="card link" href="#home" data-tour><div class="list-row"><span class="ico-badge" style="margin:0">${ic("play")}</span><div class="grow"><div class="t">Replay tour</div><div class="m">A quick look around, with sample data. Go at your own pace.</div></div><span class="chev">${ic("chev",18)}</span></div></a>`;
 }
 function about(){
   return `
@@ -1444,8 +1725,297 @@ function data(){
   <a class="backlink" href="#more">${ic("back",18)} More</a>
   <div class="eyebrow">Your data</div><h1>Your words stay with you</h1>
   <p class="lead">Everything you write is saved only on this device. Nothing is sent anywhere. Clearing your browser data will erase it.</p>
-  <div class="card"><h3>Save a copy</h3><p class="small muted">Download your reflections and results as a text file.</p><button class="btn secondary" id="exportTxt">Download my reflections</button></div>
-  <div class="card"><h3>Start fresh</h3><p class="small muted">Permanently erase your answers, results, and reflections from this device.</p><button class="btn danger" id="wipe">Delete all my data</button></div>`;
+  <div class="card"><h3>Save a copy</h3><p class="small muted">Download your reflections, follow-up thoughts, practice log, hard-day plan, and results as a text file.</p><button class="btn secondary" id="exportTxt">Download my reflections</button></div>
+  <div class="card"><h3>Start fresh</h3><p class="small muted">Permanently erase your answers, results, reflections, practice history, hard-day plan, and tree from this device.</p><button class="btn danger" id="wipe">Delete all my data</button></div>`;
+}
+
+/* =========================================================
+   JOURNAL ADDITIONS: three questions, revisiting, kept notes
+   ========================================================= */
+const SHORT_Q = [["q1","What happened?"],["q2","What mattered to you?"],["q3","What would you like to do next?"]];
+const SESSION_START = Date.now();
+const entryHref = r => r.kind==="short" ? "#short/"+r.id : r.kind==="intention" ? "#note/"+r.id : "#entry/"+r.id;
+const entryTag = r => r.kind==="short" ? "Three questions" : r.kind==="intention" ? "Kept from your tree" : "";
+function newShort(context){
+  const now=Date.now();
+  const r={id:uid(), kind:"short", prompt:"short", title:"Three questions from Katherine", context:context||"", q1:"", q2:"", q3:"", status:"draft", created:now, updated:now};
+  DB.reflections.push(r); save(); go("short/"+r.id);
+}
+function finishEntry(r){
+  r.status="done"; r._returning=false; r.updated=Date.now(); save();
+  if(hasWords(r)) award("refl:"+r.id);
+}
+function followupsHTML(r){
+  const f = r.followups||[]; if(!f.length) return "";
+  return `<div class="card flat followups"><div class="eyebrow">Coming back to it</div>${f.map(x=>`<div class="fu"><div class="xs muted">${fmtDate(x.date)}</div><p style="margin:4px 0 0;white-space:pre-wrap">${esc(x.text)}</p></div>`).join("")}</div>`;
+}
+function askNextHTML(r){
+  return `<label class="asknext"><input type="checkbox" id="askNext" ${r.askNext?"checked":""}><span><b>Ask me about this next time</b><br><span class="xs muted">On a later visit, we'll gently offer to look at it again.</span></span></label>`;
+}
+function short(id){
+  const r = DB.reflections.find(x=>x.id===id&&x.kind==="short");
+  if(!r) return `<h1>Not found</h1><a class="btn" href="#reflect">Back to Reflect</a>`;
+  return `
+  <a class="backlink" href="#reflect">${ic("back",18)} Save and exit</a>
+  <div class="eyebrow">${r.status==="done"?"Finished · "+fmtDate(r.updated):"About a minute"}</div>
+  <h1>Three questions from ${esc(CONFIG.OWNER_FIRST)}</h1>
+  ${r.context?`<div class="card tint" style="margin-top:6px"><div class="eyebrow">The moment</div><p class="quote" style="margin:0">${esc(r.context)}</p></div>`:""}
+  <p class="muted" style="margin-top:0">Answer any or all. Skip what you don't need.</p>
+  ${SHORT_Q.map(([k,q],i)=>`<label class="q" for="${k}"><span class="qn">${i+1}</span> ${q}</label><textarea id="${k}" data-k="${k}" style="min-height:96px" placeholder="A few words is enough.">${esc(r[k])}</textarea>`).join("")}
+  <div class="saved" id="saved"></div>
+  ${followupsHTML(r)}
+  ${askNextHTML(r)}
+  <div class="actions split">
+    <button class="btn secondary" id="shLater">Save for later</button>
+    <div style="display:flex;gap:10px;flex-wrap:wrap">${r.status==="done"?`<a class="btn secondary" href="#revisit/${r.id}">Revisit</a>`:""}<button class="btn" id="shDone">${ic("check",18,2.4)} ${r.status==="done"?"Done":"Finish"}</button></div>
+  </div>
+  <div class="center" style="margin-top:26px"><button class="btn text" id="shDel" style="color:var(--muted);font-weight:500">Delete this reflection</button></div>`;
+}
+function noteEntry(id){
+  const r = DB.reflections.find(x=>x.id===id&&x.kind==="intention");
+  if(!r) return `<h1>Not found</h1><a class="btn" href="#reflect">Back to Reflect</a>`;
+  return `
+  <a class="backlink" href="#reflect">${ic("back",18)} Journal</a>
+  <div class="eyebrow">Kept from your tree · ${fmtDate(r.created)}</div>
+  <h1>Holding someone in mind</h1>
+  <div class="card tint"><p class="quote" style="margin:0">${esc(HOLD_PROMPT)}</p></div>
+  <textarea id="noteText">${esc(r.text)}</textarea>
+  <div class="saved" id="saved"></div>
+  <p class="xs muted">Private to this device. Nothing is sent, and no one is contacted.</p>
+  <div class="center" style="margin-top:26px"><button class="btn text" id="noteDel" style="color:var(--muted);font-weight:500">Delete this note</button></div>`;
+}
+function originalHTML(r){
+  if(r.kind==="short") return SHORT_Q.map(([k,q])=>`<div class="orig-row"><div class="eyebrow" style="margin:0">${q}</div><p>${r[k]?esc(r[k]):`<span class="muted">Skipped</span>`}</p></div>`).join("");
+  if(r.kind==="intention") return `<div class="orig-row"><div class="eyebrow" style="margin:0">${esc(HOLD_PROMPT)}</div><p>${esc(r.text)}</p></div>`;
+  const p = findPrompt(r.prompt)||{q:""};
+  return `<p class="quote small" style="margin:0 0 10px">${esc(p.q)}</p>` + STEPS.slice(0,-1).map(s=>`<div class="orig-row"><div class="eyebrow" style="margin:0">${s.label}</div><p>${r[s.k]?esc(r[s.k]):`<span class="muted">Skipped</span>`}</p></div>`).join("");
+}
+function revisit(id){
+  const r = DB.reflections.find(x=>x.id===id);
+  if(!r) return `<h1>Not found</h1><a class="btn" href="#reflect">Back to Reflect</a>`;
+  return `
+  <a class="backlink" href="${entryHref(r)}">${ic("back",18)} Back to the entry</a>
+  <div class="eyebrow">Revisit</div>
+  <h1>Does this still feel true?</h1>
+  <div class="card orig"><div class="eyebrow">${esc(r.title)} · written ${fmtDate(r.created)}</div>${originalHTML(r)}</div>
+  ${followupsHTML(r)}
+  <label class="q" for="fuText">Your thought today</label>
+  <textarea id="fuText" placeholder="What still fits? What has changed?"></textarea>
+  <div class="saved" id="saved"></div>
+  <div class="actions split">
+    <button class="btn text" id="fuLater">Not now</button>
+    <div style="display:flex;gap:10px;flex-wrap:wrap">${r.askNext?`<button class="btn secondary" id="fuStop">Stop asking about this</button>`:""}<button class="btn" id="fuSave">Save my new thought</button></div>
+  </div>`;
+}
+function revisitDue(){
+  let deferred = false; try{ deferred = sessionStorage.getItem("gatr_revisit_later")==="1"; }catch(e){}
+  if(deferred) return null;
+  return DB.reflections.filter(r=>r.askNext && (r.askNextSince||0) < SESSION_START).sort((a,b)=>(a.askNextSince||0)-(b.askNextSince||0))[0]||null;
+}
+function bindJournal2(page,id){
+  const r = DB.reflections.find(x=>x.id===id);
+  const ask = document.getElementById("askNext");
+  if(ask && r) ask.onchange=()=>{ r.askNext=ask.checked; r.askNextSince=Date.now(); save(); };
+  if(page==="short" && r){
+    document.querySelectorAll("textarea[data-k]").forEach(t=>t.oninput=()=>{ r[t.dataset.k]=t.value; r.updated=Date.now(); save(); flash(); });
+    document.getElementById("shLater").onclick=()=>{ r.status = r.status==="done"?"done":"draft"; r._returning=true; save(); go("reflect"); };
+    document.getElementById("shDone").onclick=()=>{ finishEntry(r); go("reflect"); };
+    document.getElementById("shDel").onclick=()=>{ if(confirm("Delete this reflection? This can't be undone.")){ DB.reflections=DB.reflections.filter(x=>x.id!==r.id); save(); go("reflect"); } };
+  }
+  if(page==="note" && r){
+    const t=document.getElementById("noteText"); t.oninput=()=>{ r.text=t.value; r.updated=Date.now(); save(); flash(); };
+    document.getElementById("noteDel").onclick=()=>{ if(confirm("Delete this note? This can't be undone.")){ DB.reflections=DB.reflections.filter(x=>x.id!==r.id); save(); go("reflect"); } };
+  }
+  if(page==="revisit" && r){
+    document.getElementById("fuSave").onclick=()=>{
+      const t=document.getElementById("fuText"), v=t.value.trim(); if(!v){ t.focus(); return; }
+      const f={id:uid(), date:Date.now(), text:v}; r.followups=r.followups||[]; r.followups.push(f); r.askNext=false; r.updated=Date.now(); save();
+      award("rev:"+r.id+":"+f.id); render();
+      setTimeout(()=>{ const n=document.getElementById("saved"); if(n){ n.textContent="Saved alongside what you wrote before."; } },30);
+    };
+    document.getElementById("fuLater").onclick=()=>{ try{ sessionStorage.setItem("gatr_revisit_later","1"); }catch(e){} history.length>1 ? history.back() : go("reflect"); };
+    const st=document.getElementById("fuStop"); if(st) st.onclick=()=>{ r.askNext=false; save(); go(entryHref(r).slice(1)); };
+  }
+}
+
+/* =========================================================
+   ONE MOMENT, NINE PERSPECTIVES
+   ========================================================= */
+const MOMENTS = [
+ {s:"You stepped in to help, and the other person got upset.", p:{
+  1:["Doing things the right way, and doing them well themselves.","Your help might have felt like a sign you didn't trust them to get it right.","Was there a way you wanted this done that I missed?"],
+  2:["Being the one who shows up for others. Helping is one way they show love.","Being helped may have felt uncomfortable, or like their own way of caring got pushed aside.","When I jumped in, what kind of support were you hoping for?"],
+  3:["Being seen as capable and on top of things.","Your help may have landed in front of others at a moment they wanted to look competent.","Would you rather I check with you before I step in next time?"],
+  4:["Being understood, not just fixed.","Jumping to a solution may have felt like you missed what they were feeling.","Before I try to help, can you tell me what this is like for you?"],
+  5:["Their space, their time, and the chance to figure it out.","Your help may have felt like an intrusion before they'd had a chance to think.","Would it help more if I gave you some room first?"],
+  6:["Knowing what to expect and who they can count on.","A sudden change, even a helpful one, may have felt unsettling.","Would it help if we talked through the plan together before I step in?"],
+  7:["Freedom and options.","Your help may have closed off a path they wanted to explore.","Did my stepping in take away a choice you wanted to make?"],
+  8:["Handling things themselves, and not looking weak.","Being helped may have felt like you saw them as someone who needed rescuing.","Do you want backup on this, or would you rather I trust you to handle it?"],
+  9:["Keeping things calm and steady.","Your stepping in may have added pressure, or stirred up something they were trying to keep quiet.","Was there something about how I stepped in that felt like too much?"]}},
+ {s:"A friend canceled plans with you at the last minute.", p:{
+  1:["Keeping their word. Canceling probably bothers them too.","They may already feel guilty and be hard on themselves about it.","Sounds like this was hard to cancel. What happened?"],
+  2:["Not letting people down.","They may be worried you're upset, or they may have stretched themselves thin caring for someone else.","Is everything okay with you? Is someone else needing you right now?"],
+  3:["Getting the important things done.","Something urgent may have taken over, and they may not have stopped to think about how it landed.","Is something big on your plate right now?"],
+  4:["Being honest about how they feel.","They may not have had the energy or emotional room today.","Are you doing okay? Would a different kind of time together feel better?"],
+  5:["Protecting their energy.","They may have simply run out of gas and needed time alone to recharge.","Do you need some quiet time? Want to pick a new day once you've recharged?"],
+  6:["Feeling safe and prepared.","Something about the plan may have started to feel uncertain or worrying.","Was there something about the plan that didn't feel right?"],
+  7:["Freedom and new possibilities.","Something else may have come up, and they may not have realized how much this mattered to you.","Can we find a time that works? This one mattered to me."],
+  8:["Being direct and in charge of their own time.","They may have made a quick call without noticing it landed hard.","Can you tell me what changed? I'd rather hear it straight."],
+  9:["Avoiding conflict.","They may have said yes when they meant maybe, just to keep the peace.","Did you want to say no when we made the plan? It's okay if you did."]}},
+ {s:"You shared an idea, and someone pushed back hard.", p:{
+  1:["Getting it right.","They may have seen a flaw and felt responsible to say so.","What's the part that worries you most?"],
+  2:["Protecting the people affected.","They may be thinking about who could get hurt or left out.","Who are you thinking about as we talk about this?"],
+  3:["Results, and how things will look.","They may worry the idea won't succeed or will reflect poorly on the group.","What would make this more likely to work, in your eyes?"],
+  4:["Meaning and authenticity.","The idea may feel off from something that matters deeply to them.","What feels missing from this for you?"],
+  5:["Understanding it fully.","They may need more information before they can get behind it.","What would you need to know to feel good about this?"],
+  6:["Safety, and what could go wrong.","They may be testing the idea to see if it holds up.","What's the worst case you're picturing? Can we look at it together?"],
+  7:["Options and possibilities.","They may already be excited about a different direction.","Do you have another idea we should look at, too?"],
+  8:["Honesty and strength.","Pushing back hard may be their way of taking you seriously.","I can take it straight. What's your real concern?"],
+  9:["Keeping the group together.","If they pushed back, it may matter more to them than usual.","This seems important to you. Can you tell me more?"]}}
+];
+let momentType = 2;
+function moment(idx){
+  const si = Math.max(0, Math.min(MOMENTS.length-1, Number(idx)||0)), M = MOMENTS[si];
+  return `
+  <a class="backlink" href="#learn">${ic("back",18)} Learn</a>
+  <div class="eyebrow">Get curious</div>
+  <h1>One moment, nine perspectives</h1>
+  <p class="lead">Pick a moment, then tap a type to explore one possible way it looked from the other person's side.</p>
+  <div class="filters" role="tablist" aria-label="Moments">${MOMENTS.map((m,i)=>`<a href="#moment/${i}" role="tab" aria-selected="${i===si}" class="mchip ${i===si?"on":""}">Moment ${i+1}</a>`).join("")}</div>
+  <div class="moment-stick"><div class="card tint" style="margin:10px 0"><div class="eyebrow">The moment</div><p class="quote" style="margin:0">${esc(M.s)}</p></div>
+    <div class="picker" id="mPick" role="radiogroup" aria-label="Choose a type">${Object.keys(TYPES).map(n=>`<button role="radio" aria-checked="${n==momentType}" data-n="${n}" class="${n==momentType?"on":""}" style="background:${hue(n)}" aria-label="Type ${n}, ${TYPES[n].name}">${n}</button>`).join("")}</div></div>
+  <div id="mOut" aria-live="polite">${momentCard(si,momentType)}</div>
+  <p class="xs muted">One possibility, never a verdict. Nobody's type tells you what they're actually thinking. The only way to know is to ask.</p>
+  <div class="card center" style="margin-top:22px">
+    <p class="closing-sm">What could you ask them instead of assuming?</p>
+    <button class="btn" data-shortctx="${esc(M.s)}">Take it to Reflect ${ic("arrow",18)}</button>
+  </div>`;
+}
+function momentCard(si,n){
+  const [care,land,ask] = MOMENTS[si].p[n];
+  return `<div class="card fade" style="border-top:5px solid ${hue(n)}">
+    <div class="list-row"><span class="tnum" style="background:${hue(n)}">${n}</span><div class="grow"><div class="eyebrow" style="margin:0">If they lean toward Type ${n}</div><h3 style="margin:0">${TYPES[n].name}</h3></div></div>
+    <div class="persp"><div class="eyebrow">They might care about</div><p>${esc(care)}</p></div>
+    <div class="persp"><div class="eyebrow">How it could have landed</div><p>${esc(land)}</p></div>
+    <div class="persp ask"><div class="eyebrow">A question you could ask</div><p class="quote">“${esc(ask)}”</p></div>
+  </div>`;
+}
+function bindMoment(idx){
+  const si = Math.max(0, Math.min(MOMENTS.length-1, Number(idx)||0));
+  document.querySelectorAll("#mPick button").forEach(b=>b.onclick=()=>{
+    momentType=Number(b.dataset.n);
+    document.querySelectorAll("#mPick button").forEach(x=>{ const on=x===b; x.classList.toggle("on",on); x.setAttribute("aria-checked",on); });
+    document.getElementById("mOut").innerHTML=momentCard(si,momentType);
+  });
+}
+
+/* =========================================================
+   GUIDED TOUR: a 90-second captioned demo with sample data.
+   Real data is set aside in memory and never written during it.
+   ========================================================= */
+const TOUR_SENTENCE = "My coworker was swamped, so I took over their project without asking.";
+const TOUR_STEPS = [
+ {sec:"Home", dur:15, route:"home", cap:"This space gives you a few ways to explore who you are. You can start anywhere.", acts:[[0.4,()=>tourHL("#tree")]]},
+ {sec:"Discover", dur:10, route:"quiz", cap:"Discover shows short statements, one at a time. You choose how much each one sounds like you.", acts:[[2.5,()=>tourHL(".scale button[data-v='4']")],[4.5,()=>{ const b=document.querySelector(".scale button[data-v='4']"); if(b) b.classList.add("on"); }]]},
+ {sec:"Discover", dur:10, route:"result", cap:"Skipping ahead to a sample result. A real result shows a type, a wing, and the top three to read about.", acts:[[0.4,()=>tourHL("main .card")]]},
+ {sec:"Learn", dur:8, route:"learn", cap:"Learn opens the nine-point Enneagram. Each number opens that type, and the 10 at the center opens Jesus in all nine.", acts:[[0.4,()=>tourHL(".ennea",{scroll:true})]]},
+ {sec:"Learn", dur:7, route:"type/8", cap:"Each type begins with its purpose, then the tender place underneath it, in Katherine's words.", acts:[[0.4,()=>tourHL(".glimpse")],[3.4,()=>tourHL("main blockquote.scripture",{scroll:true})]]},
+ {sec:"Reflect", dur:8, route:"entry/tour-r1", cap:"Reflect walks through a real moment, one step at a time. This one is a made-up example.", acts:[[0.4,()=>tourHL("#fld",{scroll:true})]].concat(TOUR_SENTENCE.split("").map((_,k)=>[1.2+k*0.08,()=>{ const f=document.getElementById("fld"); if(f) f.value=TOUR_SENTENCE.slice(0,k+1); }]))},
+ {sec:"Reflect", dur:7, route:"reflect", cap:"Every entry stays in your journal on this device, so you can find it again later.", acts:[[0.4,()=>tourHL("#journalList",{scroll:true})]]},
+ {sec:"Veterans", dur:8, route:"vet/finder/racing", cap:"In Veterans, pick what's going on right now, like “My mind won't shut off,” and get a few skills to try.", acts:[[0.4,()=>tourHL("main h1")],[2.5,()=>tourHL("main a.card.link")]]},
+ {sec:"Veterans", dur:7, route:"vet/skill/grounding", cap:"Each skill shows simple steps. Here's the first step of grounding.", acts:[[0.4,()=>tourHL("#ground",{scroll:true})]]},
+ {sec:"Home", dur:10, route:"home", cap:"Your tree grows as you explore, three leaves at a time. Where would you like to start?", demo:d=>{ d.awards={"tour:1":1,"tour:2":1}; d.newLeaves=6; }, acts:[[0.4,()=>tourHL("#tree")]], final:true}
+];
+const TOUR_SECTIONS = ["Home","Discover","Learn","Reflect","Veterans"];
+const TOUR_TOTAL = TOUR_STEPS.reduce((a,s)=>a+s.dur,0);
+function tourDemoDB(){
+  const d = blank(); const now = Date.now();
+  d.onboarded=true; d.mig4=true; d.qv=3; d.qIdx=12; d.awards={};
+  d.results=[{date:now, top:9, wing:1, avg:{9:1.2,1:.9,2:.6,6:.4,4:.2,5:0,3:-.2,7:-.4,8:-.6}, order:[9,1,2,6,4,5,3,7,8], flat:false}];
+  d.reflections=[
+    {id:"tour-r1", prompt:"protect", title:"Protection", answer:"", what:"", protect:"", next:"", step:"", stepIdx:1, status:"draft", created:now, updated:now},
+    {id:"tour-r2", prompt:"grace", title:"Grace", answer:"I was short with a friend.", what:"", protect:"", next:"", step:"", stepIdx:6, status:"done", created:now-864e5*2, updated:now-864e5*2}
+  ];
+  return d;
+}
+function tourHL(sel,o={}){
+  document.querySelectorAll(".tour-hl").forEach(e=>e.classList.remove("tour-hl"));
+  const el = document.querySelector(sel); if(!el) return;
+  el.classList.add("tour-hl");
+  if(o.scroll){ const r=el.getBoundingClientRect(); const room=window.innerHeight-200; if(r.top<70 || r.bottom>room) window.scrollTo({top:window.scrollY + r.top - Math.max(80,(room-r.height)/2), behavior: reduceMotion()?"auto":"smooth"}); }
+}
+function startTour(){
+  if(TOUR.active) return;
+  const speed = Number(new URLSearchParams(location.search).get("tourspeed"))||1;
+  TOUR = {active:true, real:DB, startHash:location.hash||"#home", startY:window.scrollY, step:0, t:0, fired:0, paused:false, done:false, speed, route:"home"};
+  DB = tourDemoDB();
+  const ui = document.createElement("div"); ui.id="tourUI";
+  ui.innerHTML = `<div class="tour-shield" aria-hidden="true"></div>
+    <div class="tour-bar" role="region" aria-label="Guided tour">
+      <div class="tour-top"><span class="eyebrow" id="tourSec" style="margin:0"></span><span class="xs muted">Sample data only</span></div>
+      <p class="tour-cap" id="tourCap" aria-live="polite"></p>
+      <div class="progress" aria-hidden="true"><i id="tourProg" style="width:0%"></i></div>
+      <div class="tour-ctrl" id="tourCtrl"></div>
+    </div>`;
+  document.body.appendChild(ui); document.body.classList.add("touring");
+  document.addEventListener("keydown", tourKeys);
+  enterStep(0);
+  TOUR.timer = setInterval(tourTick, 100);
+}
+function tourKeys(e){
+  if(!TOUR.active) return;
+  if(e.key==="Escape"){ e.preventDefault(); exitTour(); }
+  else if(e.key==="ArrowLeft"){ e.preventDefault(); if(TOUR.step>0) enterStep(TOUR.step-1); }
+  else if(e.key==="ArrowRight"){ e.preventDefault(); if(TOUR.step<TOUR_STEPS.length-1) enterStep(TOUR.step+1); }
+}
+function enterStep(i){
+  const S = TOUR_STEPS[i]; TOUR.step=i; TOUR.t=0; TOUR.fired=0; TOUR.done=false;
+  if(S.demo) S.demo(DB);
+  if(S.route.startsWith("entry/")){ const r=DB.reflections.find(x=>x.id==="tour-r1"); if(r){ r.what=""; r.stepIdx=1; } }
+  TOUR.route = S.route; render({top:true});
+  const secIdx = TOUR_SECTIONS.indexOf(S.sec);
+  document.getElementById("tourSec").textContent = `${S.sec} · Step ${i+1} of ${TOUR_STEPS.length}`;
+  const pg=document.getElementById("tourProg"); if(pg) pg.style.width=((i+1)/TOUR_STEPS.length*100)+"%";
+  document.getElementById("tourCap").textContent = S.cap;
+  if(TOUR.audio){ TOUR.audio.pause(); TOUR.audio=null; }
+  const src = (CONFIG.TOUR_NARRATION||[])[i];
+  if(src){ try{ TOUR.audio = new Audio(src); TOUR.audio.play().catch(()=>{}); }catch(e){} }
+  tourControls(S.final);
+}
+function tourControls(final){
+  const c=document.getElementById("tourCtrl"); if(!c) return;
+  const back = `<button class="btn text" id="tourBack" ${TOUR.step===0?"disabled":""} aria-label="Previous step">${ic("back",18)} Back</button>`;
+  if(final){
+    c.className="tour-ctrl final";
+    c.innerHTML = `<div class="tour-choices"><button class="btn" data-tourgo="discover">Discover my pattern</button><button class="btn secondary" data-tourgo="reflect">Try a reflection</button><button class="btn secondary" data-tourgo="home">Explore on my own</button></div><div class="tour-row">${back}<button class="btn text" id="tourExit">Exit tour</button></div>`;
+    c.querySelectorAll("[data-tourgo]").forEach(b=>b.onclick=()=>exitTour(b.dataset.tourgo));
+  } else {
+    c.className="tour-ctrl";
+    c.innerHTML = `${back}<button class="btn text" id="tourExit">Exit tour</button><button class="btn" id="tourNext" aria-label="Next step">Next ${ic("arrow",18)}</button>`;
+    document.getElementById("tourNext").onclick=()=>enterStep(TOUR.step+1);
+  }
+  document.getElementById("tourBack").onclick=()=>{ if(TOUR.step>0) enterStep(TOUR.step-1); };
+  document.getElementById("tourExit").onclick=()=>exitTour();
+  const focusEl = final ? c.querySelector("[data-tourgo]") : document.getElementById("tourNext");
+  if(focusEl) focusEl.focus({preventScroll:true});
+}
+function tourTick(){
+  if(!TOUR.active) return;
+  const S = TOUR_STEPS[TOUR.step];
+  TOUR.t += 0.1*TOUR.speed;
+  while(S.acts && TOUR.fired < S.acts.length && TOUR.t >= S.acts[TOUR.fired][0]){ try{ S.acts[TOUR.fired][1](); }catch(e){} TOUR.fired++; }
+}
+function exitTour(dest){
+  if(!TOUR.active) return;
+  clearInterval(TOUR.timer); if(TOUR.audio){ TOUR.audio.pause(); }
+  document.removeEventListener("keydown", tourKeys);
+  const back = TOUR.startHash, y = TOUR.startY;
+  DB = TOUR.real; TOUR = {active:false};
+  const ui=document.getElementById("tourUI"); if(ui) ui.remove(); document.body.classList.remove("touring");
+  lastKey = null;
+  if(dest){ const h="#"+dest; if(location.hash===h) render({top:true}); else location.hash=h; return; }
+  if(location.hash===back || (!location.hash && back==="#home")) render(); else location.hash=back;
+  requestAnimationFrame(()=>window.scrollTo(0,y));
 }
 
 /* =========================================================
@@ -1465,10 +2035,21 @@ function bind(page,arg,arg2){
   document.querySelectorAll("[data-jump10]").forEach(a=>a.onclick=e=>{ e.preventDefault(); document.getElementById("ten-"+a.dataset.jump10).scrollIntoView({behavior:"smooth",block:"start"}); });
   if(keyHandler){ document.removeEventListener("keydown",keyHandler); keyHandler=null; }
   document.querySelectorAll("[data-new]").forEach(el=>el.addEventListener("click",()=>newReflection(el.dataset.new)));
+  document.querySelectorAll("[data-tour]").forEach(el=>el.addEventListener("click",e=>{ e.preventDefault(); startTour(); }));
+  document.querySelectorAll("[data-short]").forEach(el=>el.addEventListener("click",e=>{ e.preventDefault(); newShort(""); }));
+  document.querySelectorAll("[data-shortctx]").forEach(el=>el.addEventListener("click",e=>{ e.preventDefault(); newShort(el.dataset.shortctx); }));
+  document.querySelectorAll("[data-preview-reset]").forEach(el=>el.addEventListener("click",()=>{ try{ localStorage.removeItem(CONFIG.STORAGE_KEY); }catch(e){} location.reload(); }));
+  if(page==="type" && TYPES[arg]) award("type:"+arg);
+  if(page==="short"||page==="note"||page==="revisit"||page==="entry") bindJournal2(page,arg);
+  if(page==="moment") bindMoment(arg);
 
   if(page==="home"){
     plantTree();
-    document.getElementById("tree").onclick=plantTree;
+    document.getElementById("tree").onclick=e=>{ if(e.target.closest("a,button")) return; plantTree({replay:true}); };
+    document.querySelectorAll("[data-branchchip]").forEach(a=>{ const k=a.dataset.branchchip, on=v=>{ const p=document.querySelector(`#tree [data-limb="${k}"]`); if(p) p.classList.toggle("lit",v); };
+      a.addEventListener("mouseenter",()=>on(true)); a.addEventListener("mouseleave",()=>on(false)); a.addEventListener("focus",()=>on(true)); a.addEventListener("blur",()=>on(false)); });
+    const rl=document.querySelector("[data-rvlater]"); if(rl) rl.onclick=()=>{ try{ sessionStorage.setItem("gatr_revisit_later","1"); }catch(e){} const c=document.getElementById("revisitInvite"); if(c) c.remove(); };
+    const rs=document.querySelector("[data-rvstop]"); if(rs) rs.onclick=()=>{ const r=DB.reflections.find(x=>x.id===rs.dataset.rvstop); if(r){ r.askNext=false; save(); } const c=document.getElementById("revisitInvite"); if(c) c.remove(); };
     document.querySelectorAll("[data-focus]").forEach(a=>a.onclick=e=>{ e.preventDefault(); const el=document.getElementById(a.dataset.focus); if(el){ el.scrollIntoView({behavior:"smooth",block:"center"}); setTimeout(()=>el.focus(),400); } });
     const sw=document.getElementById("selfWords"), tg=document.getElementById("typeGuess");
     sw.oninput=()=>{DB.selfWords=sw.value;save();flash();};
@@ -1476,16 +2057,16 @@ function bind(page,arg,arg2){
   }
   if(page==="discover"){
     const r=document.getElementById("restart");
-    if(r) r.onclick=()=>{DB.answers={};DB.qIdx=0;DB.core=[];save();render();};
+    if(r) r.onclick=()=>{DB.answers={};DB.skipped={};DB.qIdx=0;DB.core=[];save();render();};
   }
   if(page==="quiz"){
-    const answer = v => { const i=DB.qIdx||0; DB.answers[i]=v; save();
+    const answer = v => { if(TOUR.active) return; const i=DB.qIdx||0; DB.answers[i]=v; save(); checkAssess();
       document.querySelectorAll(".scale button").forEach(b=>b.classList.toggle("on",Number(b.dataset.v)===v));
       setTimeout(()=>{ if(i>=ITEMS.length-1) finishQuiz(); else { DB.qIdx=i+1; save(); render({top:true}); } },180); };
     document.querySelectorAll(".scale button").forEach(b=>b.onclick=()=>answer(Number(b.dataset.v)));
     document.getElementById("qPrev").onclick=()=>{ DB.qIdx=Math.max(0,(DB.qIdx||0)-1); save(); render({top:true}); };
-    document.getElementById("qSkip").onclick=()=>{ const i=DB.qIdx||0; if(i>=ITEMS.length-1) finishQuiz(); else { DB.qIdx=i+1; save(); render({top:true}); } };
-    keyHandler=e=>{ if(e.key>="1"&&e.key<="5") answer(Number(e.key)); else if(e.key==="ArrowLeft") document.getElementById("qPrev").click(); else if(e.key==="ArrowRight") document.getElementById("qSkip").click(); };
+    document.getElementById("qSkip").onclick=()=>{ const i=DB.qIdx||0; DB.skipped=DB.skipped||{}; if(!DB.answers[i]) DB.skipped[i]=1; save(); checkAssess(); if(i>=ITEMS.length-1) finishQuiz(); else { DB.qIdx=i+1; save(); render({top:true}); } };
+    keyHandler=e=>{ if(TOUR.active) return; if(e.key>="1"&&e.key<="5") answer(Number(e.key)); else if(e.key==="ArrowLeft") document.getElementById("qPrev").click(); else if(e.key==="ArrowRight") document.getElementById("qSkip").click(); };
     document.addEventListener("keydown",keyHandler);
   }
   if(page==="core"){
@@ -1535,26 +2116,34 @@ function bind(page,arg,arg2){
     if(g("sPrev")) g("sPrev").onclick=()=>setStep(Math.max(0,(r.stepIdx||0)-1));
     if(g("sNext")) g("sNext").onclick=()=>setStep((r.stepIdx||0)+1);
     if(g("sLater")) g("sLater").onclick=()=>{ r.status="draft"; r._returning=true; save(); go(back); };
-    if(g("sDone")) g("sDone").onclick=()=>{ r.status="done"; r._returning=false; r.updated=Date.now(); save(); go(back); };
+    if(g("sDone")) g("sDone").onclick=()=>{ finishEntry(r); go(back); };
     g("sDel").onclick=()=>{ if(confirm("Delete this reflection? This can't be undone.")){ DB.reflections=DB.reflections.filter(x=>x.id!==r.id); save(); go(back); } };
     document.querySelectorAll('a.backlink').forEach(a=>a.addEventListener("click",()=>{ r._returning=true; save(); }));
   }
   if(page==="data"){
     document.getElementById("exportTxt").onclick=exportTxt;
-    document.getElementById("wipe").onclick=()=>{ if(confirm("Delete all your data from this device? This can't be undone.")){ try{localStorage.removeItem(CONFIG.STORAGE_KEY);}catch(e){} DB=blank(); DB.onboarded=true; save(); go("home"); render(); } };
+    document.getElementById("wipe").onclick=()=>{ if(confirm("Delete all your data from this device? This can't be undone.")){ try{localStorage.removeItem(CONFIG.STORAGE_KEY);}catch(e){} DB=blank(); DB.onboarded=true; DB.mig4=true; DB.qv=3; save(); try{ sessionStorage.removeItem("gatr_revisit_later"); }catch(e){} go("home"); render(); } };
   }
 }
 function exportTxt(){
   let t=`${CONFIG.APP_NAME}: my reflections\nExported ${new Date().toLocaleString()}\n\n`;
   if(DB.selfWords) t+=`IN MY OWN WORDS\n${DB.selfWords}\n\n`;
   if(DB.results.length) t+="RESULTS\n"+DB.results.map(r=>`${fmtDate(r.date)}: Type ${r.top}w${r.wing}`).join("\n")+"\n\n";
-  DB.reflections.forEach(r=>{ const p=findPrompt(r.prompt)||{q:""};
-    t+=`----------\n${r.title} (${fmtDate(r.created)})${r.status==="draft"?" [unfinished]":""}\n${p.q}\n\nMy answer: ${r.answer}\nWhat happened: ${r.what}\nWhat I was protecting: ${r.protect}\nWhat's next: ${r.next}\nCarry forward: ${r.step}\nWhat was driving: ${r.driver||""}\n\n`; });
+  t+=`MY TREE\n${leafCount()} of 99 leaves\n\n`;
+  DB.reflections.forEach(r=>{
+    const head=`----------\n${r.title} (${fmtDate(r.created)})${r.status==="draft"?" [unfinished]":""}\n`;
+    if(r.kind==="short") t+=head+(r.context?`The moment: ${r.context}\n`:"")+SHORT_Q.map(([k,q])=>`${q} ${r[k]||""}`).join("\n")+"\n";
+    else if(r.kind==="intention") t+=head+`${HOLD_PROMPT}\n${r.text||""}\n`;
+    else { const p=findPrompt(r.prompt)||{q:""}; t+=head+`${p.q}\n\nMy answer: ${r.answer}\nWhat happened: ${r.what}\nWhat I was protecting: ${r.protect}\nWhat's next: ${r.next}\nCarry forward: ${r.step}\nWhat was driving: ${r.driver||""}\n`; }
+    (r.followups||[]).forEach(f=>{ t+=`Follow-up, ${fmtDate(f.date)}: ${f.text}\n`; });
+    t+="\n"; });
   (DB.practices||[]).forEach(p=>{ t+=`----------\nSkill practice: ${p.title} (${fmtDate(p.date)})\n`+Object.entries(p.fields).map(([k,v])=>`${k}: ${v}`).join("\n")+"\n\n"; });
   if(DB.plan&&Object.values(DB.plan).some(Boolean)) t+="----------\nMY HARD-DAY PLAN\n"+PLAN_FIELDS.map(([k,l])=>`${l}: ${DB.plan[k]||""}`).join("\n")+"\n";
   const a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([t],{type:"text/plain"})); a.download="my-reflections.txt"; document.body.appendChild(a); a.click(); a.remove();
 }
 
+migrateLeaves();
+seedPreview();
 render();
 </script>
 </body>
